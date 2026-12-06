@@ -1,4 +1,4 @@
-const CACHE = "timetable-9g-v35";
+const CACHE = "timetable-9g-v36";
 const GOOD_CACHE = "timetable-9g-last-good-v1";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./hero.svg", "./preview.svg"];
 const SCHEDULE_URL = new URL("./schedule.json", self.registration.scope).href;
@@ -15,7 +15,7 @@ function hasScheduleShape(data) {
     if (!day || typeof day !== "object" || !Array.isArray(day.lessons)) return false;
     if (day.date != null && !/^\d{4}-\d{2}-\d{2}$/.test(day.date)) return false;
     return day.lessons.every(lesson => lesson && Number.isInteger(lesson.number) &&
-      lesson.number > 0 && typeof lesson.subject === "string" && lesson.subject.trim().length > 0 &&
+      lesson.number >= 0 && typeof lesson.subject === "string" && lesson.subject.trim().length > 0 &&
       ["start", "end"].every(key => lesson[key] == null || /^\d{2}:\d{2}$/.test(lesson[key])) &&
       (lesson.room == null || typeof lesson.room === "string"));
   });
