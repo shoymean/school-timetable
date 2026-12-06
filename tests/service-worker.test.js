@@ -219,3 +219,14 @@ test("invalid lesson numbers are not cached as last-known-good data", async () =
   assert.equal(data.status, "unavailable");
   assert.deepEqual(data.days, []);
 });
+
+
+test("zero-based first lesson is accepted and cached as a valid schedule", async () => {
+  const schedule = goodSchedule();
+  schedule.days[0].lessons[0].number = 0;
+  const worker = createWorker(async () => new Response(JSON.stringify(schedule), {status: 200}));
+  const response = await worker.request();
+  const data = await response.json();
+  assert.equal(data.status, "ok");
+  assert.equal(data.days[0].lessons[0].number, 0);
+});
