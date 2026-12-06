@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime
 from unittest import mock
 
 import app
@@ -31,7 +32,12 @@ class FakePage:
 
 
 def parse(pages):
-    with mock.patch.object(app.fitz, "open", return_value=pages):
+    # Freeze "today" so historical PDF fixtures remain valid over time.
+    fixed_now = datetime(2026, 12, 1, tzinfo=app.YEKATERINBURG)
+    with (
+        mock.patch.object(app.fitz, "open", return_value=pages),
+        mock.patch.object(app, "datetime", mock.Mock(now=mock.Mock(return_value=fixed_now))),
+    ):
         return app.parse_schedule(b"%PDF")
 
 
