@@ -1,7 +1,7 @@
 {
   "class": "9Г",
-  "updatedAt": "2026-12-03T20:03:47.610545+03:00",
-  "lastAttemptAt": "2026-12-03T20:03:47.610545+03:00",
+  "updatedAt": "2026-12-06T21:20:02.206451+05:00",
+  "lastAttemptAt": "2026-12-06T21:20:02.206451+05:00",
   "source": "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/",
   "days": [
     {
@@ -193,6 +193,63 @@
           "start": "11:30",
           "end": "12:10",
           "subject": "Стат",
+          "room": "308"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "weekday": "Понедельник",
+      "isSchoolDay": true,
+      "warnings": [],
+      "lessons": [
+        {
+          "number": 0,
+          "start": "08:00",
+          "end": "08:30",
+          "subject": "РОВ",
+          "room": "302"
+        },
+        {
+          "number": 1,
+          "start": "08:40",
+          "end": "09:20",
+          "subject": "Иняз",
+          "room": "309"
+        },
+        {
+          "number": 2,
+          "start": "09:35",
+          "end": "10:15",
+          "subject": "Труд",
+          "room": null
+        },
+        {
+          "number": 3,
+          "start": "10:30",
+          "end": "11:10",
+          "subject": "Ист",
+          "room": "403"
+        },
+        {
+          "number": 4,
+          "start": "11:25",
+          "end": "12:05",
+          "subject": "Рус.яз",
+          "room": "408"
+        },
+        {
+          "number": 5,
+          "start": "12:15",
+          "end": "12:55",
+          "subject": "Алг",
+          "room": "308"
+        },
+        {
+          "number": 6,
+          "start": "13:00",
+          "end": "13:40",
+          "subject": "Алг",
           "room": "308"
         }
       ]
