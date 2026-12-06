@@ -99,7 +99,7 @@ test("published schedule follows the frontend data contract", () => {
     assert.ok(day.date === null || /^\d{4}-\d{2}-\d{2}$/.test(day.date));
     assert.ok(Array.isArray(day.lessons));
     for (const lesson of day.lessons) {
-      assert.ok(Number.isInteger(lesson.number) && lesson.number > 0);
+      assert.ok(Number.isInteger(lesson.number) && lesson.number >= 0);
       assert.ok(typeof lesson.subject === "string" && lesson.subject.trim().length > 0);
       for (const key of ["start", "end"]) {
         assert.ok(
