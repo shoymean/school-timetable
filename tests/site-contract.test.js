@@ -141,7 +141,7 @@ test("date selection advances after the last lesson only when the user has not c
   assert.ok(html.includes('selected=next.index;'));
   assert.ok(html.includes('if(!userSelectedDay)selected=preferredDayIndex(payload.days,today);'));
   assert.ok(html.includes('const retained=payload.days.findIndex(day=>day.date===previousSelectedDate);'));
-  assert.ok(html.includes('if(retained>=0)selected=retained;'));
+  assert.ok(html.includes('if(retained>=0&&!isWeekendDay(payload.days[retained]))selected=retained;'));
   assert.ok(html.includes('setInterval(updateCurrentLesson,30*1000);'));
 });
 
