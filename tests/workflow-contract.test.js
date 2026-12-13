@@ -40,7 +40,7 @@ test("freshness monitor allows delayed scheduled execution", () => {
   const monitor = fs.readFileSync(path.join(root, ".github/workflows/monitor-schedule.yml"), "utf8");
   assert.match(monitor, /cron:\s*["']30 16 \* \* \*["']/);
   assert.match(monitor, /workflow_dispatch:/);
-  assert.match(monitor, /actions\/runs/);
+  assert.match(monitor, /actions\/workflows\/update-schedule\.yml\/runs/);
   assert.match(monitor, /GH_TOKEN/);
   assert.match(monitor, /13:15/);
 });
