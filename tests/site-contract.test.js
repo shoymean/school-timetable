@@ -10,7 +10,7 @@ const exists = file => fs.existsSync(path.join(root, file));
 test("site entry point references its required app assets", () => {
   const html = read("docs/index.html");
   for (const fragment of [
-    'let payload=null,selected=0,weekIndex=0,loadSequence=0,activeLoadController=null,userSelectedDay=false,lastEkaterinburgDate=null;',
+    'let payload=null,selected=0,weekIndex=0,displayedWeekStart=null,loadSequence=0,activeLoadController=null,userSelectedDay=false,lastEkaterinburgDate=null;',
     'const requestId=++loadSequence;',
     "function todayEkaterinburg(){",
     'timeZone:"Asia/Yekaterinburg",year:"numeric",month:"2-digit",day:"2-digit"',
