@@ -6,7 +6,7 @@ const test = require("node:test");
 const swSource = fs.readFileSync("docs/sw.js", "utf8");
 
 test("the offline asset cache excludes the README-only preview image", () => {
-  assert.doesNotMatch(swSource, /"\\.\\/preview\\.svg"/);
+  assert.equal(swSource.includes("./preview.svg"), false);
 });
 
 function createWorker(fetchImpl) {
