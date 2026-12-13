@@ -118,7 +118,7 @@ test("timetable refresh workflow runs daily and can also be started manually", (
   const workflow = read(".github/workflows/update-schedule.yml");
   assert.ok(workflow.includes("workflow_dispatch:"));
   assert.ok(workflow.includes("\n  schedule:"));
-  assert.ok(workflow.includes('cron: "15 0 * * *"'));
+  assert.ok(workflow.includes('cron: "15 13 * * *"'));
   assert.ok(!workflow.includes("schedule_guard"));
   assert.ok(!workflow.includes("backup_guard"));
   assert.ok(workflow.includes("python backend/app.py"));

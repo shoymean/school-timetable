@@ -2,8 +2,8 @@ name: Update timetable
 
 on:
   schedule:
-    # 05:15 Asia/Yekaterinburg (UTC+5), every day.
-    - cron: "15 0 * * *"
+    # 18:15 Asia/Yekaterinburg (UTC+5), every day.
+    - cron: "15 13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -86,3 +86,22 @@ jobs:
           done
           echo "Unable to publish the timetable after three attempts." >&2
           exit 1
+
+      - name: Back up published timetable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: timetable-${{ github.run_id }}
+          path: docs/schedule.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Restore and verify timetable backup
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: timetable-${{ github.run_id }}
+          path: /tmp/timetable-backup
+
+      - name: Validate restored backup
+        run: |
+          cmp docs/schedule.json /tmp/timetable-backup/schedule.json
+          python backend/validate_schedule.py /tmp/timetable-backup/schedule.json --max-age-days 1
