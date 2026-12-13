@@ -12,12 +12,10 @@ const site = fs.readFileSync(path.join(root, "docs/index.html"), "utf8");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "docs/manifest.webmanifest"), "utf8"));
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 
-test("timetable workflow can only be started manually", () => {
+test("timetable workflow runs daily and can also be started manually", () => {
   assert.match(workflow, /workflow_dispatch:/);
-  assert.doesNotMatch(workflow, /^\s*schedule:/m);
-  assert.doesNotMatch(workflow, /cron:/);
-  assert.doesNotMatch(workflow, /schedule_guard/);
-  assert.doesNotMatch(workflow, /backup_guard/);
+  assert.match(workflow, /schedule:/);
+  assert.match(workflow, /cron:\s*["']15 0 \* \* \*["']/);
   assert.match(workflow, /ref:\s*main/);
   assert.doesNotMatch(workflow, /^\s*push:/m);
   assert.match(workflow, /contents:\s*write/);
@@ -44,8 +42,8 @@ test("website does not poll the schedule or refresh on visibility/network events
   assert.doesNotMatch(site, /—|–/);
 });
 
-test("manifest and README do not promise automatic timetable refresh", () => {
+test("manifest and README accurately describe daily refresh", () => {
   assert.doesNotMatch(manifest.description, /автоматическ/i);
-  assert.doesNotMatch(readme, /^## Обновление расписания/m);
-  assert.doesNotMatch(readme, /автоматическ/i);
+  assert.match(readme, /ежедневн/i);
+  assert.match(readme, /05:15/);
 });
