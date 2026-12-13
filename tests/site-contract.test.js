@@ -171,15 +171,44 @@ test("date picker uses the same compact bold labels on desktop and mobile", () =
   const html = read("docs/index.html");
   assert.ok(html.includes('function fmtCompactDate(s){'));
   assert.ok(html.includes('month:"short"'));
-  assert.ok(html.includes('const shortNames=["Пн.","Вт.","Ср.","Чт.","Пт.","Сб.","Вс."];'));
+  assert.ok(html.includes('const shortNames=["Пн.","Вт.","Ср.","Чт.","Пт."];'));
   assert.ok(html.includes("b.innerHTML='<span class=\"daynav-name\">'+shortNames[i]+'</span><small>'+esc(fmtCompactDate(iso))+'</small>';"));
   assert.ok(!html.includes('class="daynav-name-full"'));
   assert.ok(!html.includes('class="daynav-date-full"'));
-  assert.ok(html.includes("grid-template-columns:repeat(7,minmax(0,1fr))!important"));
+  assert.ok(html.includes("grid-template-columns:repeat(5,minmax(0,1fr))!important"));
+  assert.ok(!html.includes("repeat(7,minmax(0,1fr))"));
   assert.ok(html.includes("font:800 9px/1.1 var(--mono)!important"));
   assert.ok(html.includes("font:800 12px/1.1 var(--sans)!important"));
 });;
 
+
+test("weekly plan hides weekends and automatically selects a school day", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes("function isWeekendDay(day){"));
+  assert.ok(html.includes("for(let i=0;i<5;i++){"));
+  assert.ok(html.includes("&&!isWeekendDay(entry.item)"));
+  assert.ok(html.includes("&&!isWeekendDay(day)"));
+  assert.ok(html.includes("endDate.setUTCDate(endDate.getUTCDate()+4)"));
+  assert.ok(html.includes("!isWeekendDay(entry.item)"));
+
+  const start = html.indexOf("function isWeekendDay(day){");
+  const end = html.indexOf("\nfunction selectDay", start);
+  const helpers = html.slice(start, end);
+  const {isWeekendDay, preferredDayIndex} = require("node:vm").runInNewContext(helpers + "\n({isWeekendDay,preferredDayIndex})");
+  const days = [
+    {date:"2026-12-18",weekday:"Пятница"},
+    {date:"2026-12-19",weekday:"Суббота"},
+    {date:"2026-12-20",weekday:"Воскресенье"},
+    {date:"2026-12-21",weekday:"Понедельник"}
+  ];
+  assert.equal(isWeekendDay(days[0]), false);
+  assert.equal(isWeekendDay(days[1]), true);
+  assert.equal(isWeekendDay(days[2]), true);
+  assert.equal(preferredDayIndex(days, "2026-12-19"), 3);
+  assert.equal(preferredDayIndex(days, "2026-12-20"), 3);
+  assert.equal(preferredDayIndex(days, "2026-12-22"), 3);
+  assert.equal(preferredDayIndex(days, "2026-12-17"), 0);
+});
 
 test("remaining mobile dashboard widgets keep their vertical order", () => {
   const html = read("docs/index.html");
