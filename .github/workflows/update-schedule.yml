@@ -2,8 +2,8 @@ name: Update timetable
 
 on:
   schedule:
-    # 05:15 Asia/Yekaterinburg (UTC+5), every day.
-    - cron: "15 0 * * *"
+    # 18:15 Asia/Yekaterinburg (UTC+5), every day.
+    - cron: "15 13 * * *"
   workflow_dispatch:
 
 permissions:
