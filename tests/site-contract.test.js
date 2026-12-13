@@ -21,6 +21,7 @@ test("site entry point references its required app assets", () => {
     'requestId!==loadSequence',
     'data.class!=="9Г"',
     'Number.isInteger(lesson.number)',
+    'String(l.number).padStart(2,"0")',
     'http-equiv="Content-Security-Policy"',
     'const esc=s=>String(s??"-").replace(/[&<>"\']/g',
     '<html lang="ru">',
