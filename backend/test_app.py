@@ -116,8 +116,14 @@ class BellScheduleTests(unittest.TestCase):
         self.assertEqual(lesson_time(date(2026, 12, 1), 8), ("14:40", "15:20"))
         self.assertEqual(lesson_time(date(2026, 12, 2), 8), ("13:55", "14:35"))
 
+    def test_lesson_nine_through_twelve_match_the_official_bell_schedule(self):
+        self.assertEqual(lesson_time(date(2026, 12, 1), 9), ("15:25", "16:05"))
+        self.assertEqual(lesson_time(date(2026, 12, 1), 12), ("17:40", "18:20"))
+        self.assertEqual(lesson_time(date(2026, 12, 2), 9), ("14:45", "15:25"))
+        self.assertEqual(lesson_time(date(2026, 12, 2), 12), ("17:00", "17:40"))
+
     def test_unknown_lesson_has_no_bell_time(self):
-        self.assertEqual(lesson_time(date(2026, 12, 1), 9), (None, None))
+        self.assertEqual(lesson_time(date(2026, 12, 1), 13), (None, None))
 
     def test_weekends_have_no_bell_times(self):
         self.assertEqual(lesson_time(date(2026, 12, 5), 1), (None, None))
