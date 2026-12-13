@@ -41,7 +41,7 @@ test("freshness monitor allows delayed scheduled execution", () => {
   assert.match(monitor, /cron:\s*["']30 16 \* \* \*["']/);
   assert.match(monitor, /workflow_dispatch:/);
   assert.match(monitor, /actions\/runs/);
-  assert.match(monitor, /GITHUB_TOKEN/);
+  assert.match(monitor, /GH_TOKEN/);
   assert.match(monitor, /13:15/);
 });
 
