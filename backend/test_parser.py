@@ -74,6 +74,24 @@ class ParseScheduleTests(unittest.TestCase):
         self.assertEqual(lessons[0]["subject"], "Иняз")
         self.assertEqual(lessons[0]["room"], "310/309")
 
+    def test_gender_annotation_is_attached_to_the_subject(self):
+        words = HEADER + NUMBERS + [
+            w(253.3, 600.7, "Физра"),
+            w(253.3, 610.0, "мальч"),
+        ]
+        lessons = parse([FakePage(words)])[0]["lessons"]
+        self.assertEqual(len(lessons), 1)
+        self.assertEqual(lessons[0]["number"], 3)
+        self.assertEqual(lessons[0]["subject"], "Физра (мальч.)")
+
+    def test_girls_annotation_is_attached_to_the_subject(self):
+        words = HEADER + NUMBERS + [
+            w(253.3, 600.7, "Физра"),
+            w(253.3, 610.0, "дев"),
+        ]
+        lessons = parse([FakePage(words)])[0]["lessons"]
+        self.assertEqual(lessons[0]["subject"], "Физра (дев.)")
+
     def test_stray_text_far_from_any_number_fails(self):
         words = HEADER + NUMBERS + [w(253.3, 576.7, "Ф-ра"), w(253.3, 800.0, "примечание")]
         with self.assertRaises(RuntimeError):
