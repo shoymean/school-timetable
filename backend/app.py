@@ -306,6 +306,8 @@ def parse_schedule(pdf_bytes):
                 rows[-1]["words"].append(word)
 
             by_number = {}
+            lesson_positions = []
+            gender_annotations = []
             for row in rows:
                 row_words = sorted(row["words"], key=lambda w: w[0])
                 subject_words, rooms = [], []
@@ -326,6 +328,14 @@ def parse_schedule(pdf_bytes):
                 if not subject:
                     continue
 
+                # Gender labels are annotations for the lesson in the same cell,
+                # not independent subjects with their own lesson number.
+                gender = re.fullmatch(r"(мальч(?:ики)?|дев(?:очки)?)[.]?", subject, re.I)
+                if gender:
+                    label = "мальч." if gender.group(1).lower().startswith("мальч") else "дев."
+                    gender_annotations.append((row["y"], label))
+                    continue
+
                 nearest = min(number_words, key=lambda w: abs(w[1] - row["y"]), default=None)
                 if not nearest or abs(nearest[1] - row["y"]) > NUMBER_TOLERANCE:
                     raise RuntimeError(f"Для урока «{subject}» не найден номер в таблице.")
@@ -333,6 +343,19 @@ def parse_schedule(pdf_bytes):
                 entry = by_number.setdefault(number, {"subjects": [], "rooms": []})
                 entry["subjects"].append(subject)
                 entry["rooms"].extend(rooms)
+                lesson_positions.append((row["y"], entry))
+
+            for annotation_y, label in gender_annotations:
+                nearest_lesson = min(
+                    lesson_positions, key=lambda item: abs(item[0] - annotation_y), default=None
+                )
+                if not nearest_lesson or abs(nearest_lesson[0] - annotation_y) > 16.0:
+                    raise RuntimeError(f"Для пометки «{label}» не найден предмет урока.")
+                entry = nearest_lesson[1]
+                entry["subjects"] = [
+                    f"{subject} ({label})" if not subject.endswith(f"({label})") else subject
+                    for subject in entry["subjects"]
+                ]
 
             if not by_number:
                 raise RuntimeError(f"В ежедневном PDF не найдены уроки {CLASS_NAME}.")
