@@ -62,3 +62,10 @@ test("manifest and documentation describe the app without obsolete refresh time"
   assert.doesNotMatch(contributing, /05:15|00:15|15 0 \* \* \*/);
   assert.doesNotMatch(readme, /05:15|00:15|15 0 \* \* \*/);
 });
+
+test("daily timetable run creates a restorable backup artifact", () => {
+  assert.match(workflow, /upload-artifact/);
+  assert.match(workflow, /retention-days: 90/);
+  assert.match(workflow, /download-artifact/);
+  assert.match(workflow, /cmp docs\/schedule\.json/);
+});
