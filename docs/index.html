@@ -1143,88 +1143,6 @@ function getLessonState(day,now){
  const cafeteria=breakInProgress&&targetIndex!==undefined&&lessons.indexOf(previous)===targetIndex?previous:null;
  return {lessons,active,next,previous,cafeteria,breakInProgress};
 }
-function updateDashboardWidgets(){
- const today=todayEkaterinburg();
- const day=payload?.days?.find(item=>item.date===today);
- const now=ekaterinburgClock();
- const count=$("widget-count-value"),remainingCount=$("widget-count-remaining");
- const todayLessons=Array.isArray(day?.lessons)?day.lessons:[];
- if(count)count.textContent=day?formatCount(todayLessons.length,["урок","урока","уроков"]):"Нет данных";
- if(remainingCount){
-  if(!day)remainingCount.textContent="Нет данных";
-  else{
-   const remaining=todayLessons.filter(item=>{
-    const end=timeToMinutes(item.end),start=timeToMinutes(item.start);
-    return end!==null?end>now:start!==null&&start>now;
-   }).length;
-   remainingCount.textContent=formatCount(remaining,["урок","урока","уроков"]);
-  }
- }
- const state=getLessonState(day,now);
- const {lessons,active,next}=state;
- const currentValue=$("widget-current-value"),currentRoom=$("widget-current-room");
- const nextValue=$("widget-next-value"),nextRoom=$("widget-next-room");
- const roomText=lesson=>typeof lesson?.room==="string"&&lesson.room.trim()?lesson.room.trim():"-";
- const setLesson=(valueEl,roomEl,item,emptyText)=>{
-  if(valueEl)valueEl.textContent=item?fullName(item.lesson.subject):emptyText;
-  if(roomEl)roomEl.textContent=item?"Каб. "+roomText(item.lesson):"-";
- };
- if(!day){
-  setLesson(currentValue,currentRoom,null,"Нет данных");
-  setLesson(nextValue,nextRoom,null,"Нет данных");
- }else{
-  if(active)setLesson(currentValue,currentRoom,active,"Сейчас нет урока");
-  else if(state.cafeteria){
-   if(currentValue)currentValue.textContent="Столовая";
-   if(currentRoom)currentRoom.textContent="-";
-  }else if(state.breakInProgress){
-   if(currentValue)currentValue.textContent="Перемена идет";
-   if(currentRoom)currentRoom.textContent="-";
-  }else setLesson(currentValue,currentRoom,null,"Сейчас нет урока");
-  setLesson(nextValue,nextRoom,next,lessons.length?"Больше нет":"Сегодня уроков нет");
- }
- updateLessonTimer(day,now,state);
- updateBreakWidget(day,now);
-}
-function updateBreakWidget(day,now){
- const label=$("widget-break-label"),value=$("widget-break-value"),duration=$("widget-break-duration");
- if(!label||!value||!duration)return;
- const lessons=(day?.lessons||[]).map(lesson=>({
-  start:timeToMinutes(lesson.start),end:timeToMinutes(lesson.end)
- })).filter(item=>item.start!==null&&item.end!==null&&item.end>item.start)
-  .sort((a,b)=>a.start-b.start);
- if(!day||lessons.length<2){
-  label.textContent="До перемены";value.textContent=day?"Нет данных":"Нет данных";duration.textContent="-";return;
- }
- const breaks=[];
- for(let i=0;i<lessons.length-1;i++){
-  const start=lessons[i].end,end=lessons[i+1].start;
-  if(end>start)breaks.push({start,end});
- }
- const current=breaks.find(item=>item.start<=now&&now<item.end);
- const upcoming=current||breaks.find(item=>item.start>now);
- if(!upcoming){
-  label.textContent="До перемены";value.textContent="Перемены закончились";duration.textContent="-";return;
- }
- if(current){
-  label.textContent="До конца перемены";
-  value.textContent=formatRemainingMinutes(current.end-now);
- }else{
-  label.textContent="До перемены";
-  value.textContent=formatRemainingMinutes(upcoming.start-now);
- }
- duration.textContent=(upcoming.end-upcoming.start)+" мин";
-}
-function updateLessonTimer(day,now,state=getLessonState(day,now)){
- const endValue=$("widget-timer-end"),nextValue=$("widget-timer-next");
- if(!endValue||!nextValue)return;
- if(!day){endValue.textContent="Нет данных";nextValue.textContent="Нет данных";return}
- const {active,next}=state;
- if(active&&active.end!==null)endValue.textContent=formatRemainingMinutes(active.end-now);
- else endValue.textContent="Нет активного урока";
- if(next&&next.start!==null)nextValue.textContent=formatRemainingMinutes(next.start-now);
- else nextValue.textContent="Больше нет уроков";
-}
 function updateCurrentLesson(){
  const today=todayEkaterinburg(),now=ekaterinburgClock();
  const day=payload?.days?.[selected],lessons=day?.lessons||[];
@@ -1259,16 +1177,6 @@ function updateCurrentLesson(){
  });
  updateDashboardWidgets();
 }
-function activateDashboardWidgets(){
- ["widget-count","widget-next","widget-timer","widget-break"].forEach(id=>{
-  const button=$(id);
-  if(button)button.addEventListener("click",()=>{
-   const today=todayEkaterinburg(),index=payload?.days?.findIndex(day=>day.date===today)??-1;
-   if(index>=0)selectDay(index);
-   $("schedule-section").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
-  });
- });
-}
 function animateScheduleContent(){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const box=$("schedule");
@@ -1283,7 +1191,7 @@ function animateScheduleContent(){
 }
 function initMotion(){
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const revealTargets=document.querySelectorAll(".metrics,.section-head,.schedule-panel,.statusline,.footer");
+ const revealTargets=document.querySelectorAll(".section-head,.schedule-panel,.statusline,.footer");
  revealTargets.forEach((el,i)=>{
   el.classList.add("reveal-on-scroll");
   el.style.setProperty("--reveal-delay",(i%2)*90+"ms");
@@ -1314,7 +1222,6 @@ function initMotion(){
  }
 }
 initMotion();
-activateDashboardWidgets();
 updateDashboardWidgets();
 document.querySelectorAll('a[href="#schedule-section"]').forEach(link=>link.addEventListener("click",event=>{
  event.preventDefault();
