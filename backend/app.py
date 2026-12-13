@@ -438,6 +438,8 @@ def main():
     now = datetime.now(YEKATERINBURG)
     try:
         schedule = parse_schedule(fetch_pdf())
+        if not schedule or any(not item.get("date") for item in schedule):
+            raise RuntimeError("В PDF не указана дата расписания. Публикация отменена.")
         warnings = []
         for item in schedule:
             warnings.extend(item.get("warnings", []))
