@@ -26,6 +26,13 @@ test("timetable workflow can only be started manually", () => {
   assert.match(workflow, /group:\s*update-timetable/);
   assert.match(workflow, /cancel-in-progress:\s*false/);
   assert.match(workflow, /timeout-minutes:\s*15/);
+  assert.match(workflow, /python backend\/validate_schedule\.py docs\/schedule\.json --max-age-days 1/);
+  assert.match(workflow, /pip-audit --requirement backend\/requirements\.txt/);
+  assert.match(workflow, /node --test tests\/\*\.test\.js/);
+  const parseStep = workflow.indexOf("name: Download and parse the timetable");
+  const validationStep = workflow.indexOf("name: Validate timetable before publication");
+  const publishStep = workflow.indexOf("name: Publish timetable data");
+  assert.ok(parseStep >= 0 && parseStep < validationStep && validationStep < publishStep);
 });
 
 test("website does not poll the schedule or refresh on visibility/network events", () => {
