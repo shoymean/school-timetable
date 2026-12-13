@@ -402,7 +402,7 @@ body{overscroll-behavior-y:none}
 .calendar-arrow{font-size:23px;line-height:1}
 .calendar-arrow:hover:not(:disabled){border-color:#829db8;background:#1a2939}
 .calendar-arrow:disabled{opacity:.28;cursor:not-allowed}
-.daynav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;overflow:visible}
+.daynav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;overflow:visible}
 .daynav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:58px;padding:7px 4px}
 .daynav button span{font:10px var(--mono)}
 .daynav button small{font:12px var(--sans);font-weight:800}
@@ -427,7 +427,7 @@ body{overscroll-behavior-y:none}
 @media(max-width:620px){
  .calendar-bar{grid-template-columns:34px minmax(0,1fr) 34px;gap:7px;padding:12px 10px 4px}
  .calendar-arrow{min-height:34px}
-  .daynav{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:12px 8px}
+  .daynav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:12px 8px}
  .daynav button{min-height:53px;padding:6px 2px}
  .daynav button span{font-size:8px}.daynav button small{font-size:11px}
  .skeleton-row{grid-template-columns:38px minmax(0,1fr) 65px;gap:9px}
@@ -438,7 +438,7 @@ body{overscroll-behavior-y:none}
 /* Ровная сетка дат календаря */
 .daynav{
  display:grid!important;
- grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
  align-items:stretch;
  justify-items:stretch;
  gap:8px;
@@ -472,7 +472,7 @@ body{overscroll-behavior-y:none}
 .daynav button span{font-size:10px;letter-spacing:.04em}
 .daynav button small{font-size:13px;font-weight:800}
 @media(max-width:620px){
- .daynav{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px;padding:13px 10px}
+ .daynav{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px;padding:13px 10px}
  .daynav button{min-height:58px;padding:8px 1px}
  .daynav button span{font-size:8px}
  .daynav button small{font-size:12px}
@@ -553,7 +553,7 @@ body{overscroll-behavior-y:none}
 }
 .daynav{
  display:grid!important;
- grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
  align-items:stretch;
  justify-items:stretch;
  gap:8px;
@@ -602,7 +602,7 @@ body{overscroll-behavior-y:none}
 }
 .day-date,.day-title,.lesson-count{text-align:center}
 @media(max-width:620px){
- .daynav{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 7px 12px}
+ .daynav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:10px 7px 12px}
  .daynav button{min-width:0;width:100%;min-height:54px;padding:7px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
  .daynav-name-full,.daynav-date-full{display:none}
  .daynav-name-short,.daynav-date-short{display:inline}
@@ -681,7 +681,7 @@ body{overscroll-behavior-y:none}
 @media(max-width:620px){
  .daynav{
   display:grid!important;
-  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
   gap:4px!important;
   width:100%;
   padding:10px 8px!important;
@@ -709,7 +709,7 @@ body{overscroll-behavior-y:none}
 /* Единый вид календаря на компьютере и телефоне. */
 .daynav{
  display:grid!important;
- grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
  gap:6px!important;
  overflow:visible!important;
 }
@@ -933,15 +933,23 @@ function todayEkaterinburg(){
  const part=type=>parts.find(item=>item.type===type)?.value||"00";
  return part("year")+"-"+part("month")+"-"+part("day");
 }
+function isWeekendDay(day){
+ if(typeof day?.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(day.date)){
+  const weekday=new Date(day.date+"T00:00:00Z").getUTCDay();
+  return weekday===0||weekday===6;
+ }
+ return ["Суббота","Воскресенье"].includes(day?.weekday);
+}
 function preferredDayIndex(days,today){
- const exact=days.findIndex(day=>day.date===today);
+ const exact=days.findIndex(day=>day.date===today&&!isWeekendDay(day));
  if(exact>=0)return exact;
- const dated=days.map((day,index)=>({index,date:day.date}))
-  .filter(item=>typeof item.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(item.date));
+ const dated=days.map((day,index)=>({index,date:day.date,day}))
+  .filter(item=>typeof item.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(item.date)&&!isWeekendDay(item.day));
  const upcoming=dated.filter(item=>item.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
  if(upcoming)return upcoming.index;
  const previous=dated.sort((a,b)=>b.date.localeCompare(a.date))[0];
- return previous?.index??0;
+ const firstSchoolDay=days.findIndex(day=>!isWeekendDay(day));
+ return previous?.index??(firstSchoolDay>=0?firstSchoolDay:0);
 }
 function selectDay(index){selected=index;displayedWeekStart=weekStart(payload?.days?.[index]?.date);userSelectedDay=true;render()}
 function validPayload(data){
@@ -977,7 +985,7 @@ function weekStart(dateString){
  return d.toISOString().slice(0,10);
 }
 function availableWeeks(){
- return [...new Set((payload?.days||[]).map(day=>weekStart(day.date)).filter(Boolean))].sort();
+ return [...new Set((payload?.days||[]).filter(day=>!isWeekendDay(day)).map(day=>weekStart(day.date)).filter(Boolean))].sort();
 }
 function renderCalendar(){
  const nav=$("days"),weeks=availableWeeks();
@@ -986,10 +994,10 @@ function renderCalendar(){
  const selectedWeek=weekStart(payload.days[selected]?.date)||weeks[0];
  if(!displayedWeekStart)displayedWeekStart=selectedWeek;
  const start=displayedWeekStart,startDate=new Date(start+"T00:00:00Z");
- const endDate=new Date(startDate);endDate.setUTCDate(endDate.getUTCDate()+6);
+ const endDate=new Date(startDate);endDate.setUTCDate(endDate.getUTCDate()+4);
  const fmt=d=>new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"}).format(d);
  $("week-label").textContent=fmt(startDate)+" - "+fmt(endDate);
- const daysInWeek=payload.days.filter(day=>weekStart(day.date)===start).length;
+ const daysInWeek=payload.days.filter(day=>weekStart(day.date)===start&&!isWeekendDay(day)).length;
  $("week-hint").textContent=daysInWeek
   ?formatCount(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])+" · доступны только опубликованные даты"
   :"На эту неделю расписание ещё не опубликовано";
@@ -998,12 +1006,12 @@ function renderCalendar(){
  $("week-next").disabled=false;
  $("week-prev").onclick=()=>{const d=new Date(start+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-7);displayedWeekStart=d.toISOString().slice(0,10);render()};
  $("week-next").onclick=()=>{const d=new Date(start+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+7);displayedWeekStart=d.toISOString().slice(0,10);render()};
- for(let i=0;i<7;i++){
+ for(let i=0;i<5;i++){
   const date=new Date(startDate);date.setUTCDate(date.getUTCDate()+i);
   const iso=date.toISOString().slice(0,10),index=payload.days.findIndex(day=>day.date===iso);
   const b=document.createElement("button");
   b.type="button";b.disabled=index<0;b.className=(index===selected?"active ":"")+(iso===todayEkaterinburg()?"today":"");
-  const shortNames=["Пн.","Вт.","Ср.","Чт.","Пт.","Сб.","Вс."];
+  const shortNames=["Пн.","Вт.","Ср.","Чт.","Пт."];
   b.innerHTML='<span class="daynav-name">'+shortNames[i]+'</span><small>'+esc(fmtCompactDate(iso))+'</small>';
   b.setAttribute("aria-pressed",String(index===selected));
   if(index>=0)b.onclick=()=>selectDay(index);
@@ -1016,7 +1024,7 @@ function render(){
   box.innerHTML='<div class="empty">'+esc(payload?.message||"Расписание пока недоступно.")+'</div>';renderCalendar();return;
  }
  renderCalendar();
- const weekDays=payload.days.map((item,index)=>({item,index})).filter(entry=>weekStart(entry.item.date)===displayedWeekStart);
+ const weekDays=payload.days.map((item,index)=>({item,index})).filter(entry=>weekStart(entry.item.date)===displayedWeekStart&&!isWeekendDay(entry.item));
  if(!weekDays.length){
   box.innerHTML='<div class="empty">На эту неделю расписание ещё не опубликовано.</div>';
   return;
@@ -1063,7 +1071,7 @@ async function load(){
   if(!userSelectedDay)selected=preferredDayIndex(payload.days,today);
   else{
    const retained=payload.days.findIndex(day=>day.date===previousSelectedDate);
-   if(retained>=0)selected=retained;
+   if(retained>=0&&!isWeekendDay(payload.days[retained]))selected=retained;
    else{userSelectedDay=false;selected=preferredDayIndex(payload.days,today)}
   }
   render();
@@ -1166,7 +1174,7 @@ function updateCurrentLesson(){
  const schoolDayIsOver=lastEnd>=0&&now>=lastEnd;
  if(!userSelectedDay&&day?.date===today&&schoolDayIsOver){
   const next=payload.days.map((item,index)=>({item,index}))
-   .filter(entry=>typeof entry.item.date==="string"&&entry.item.date>today)
+   .filter(entry=>typeof entry.item.date==="string"&&entry.item.date>today&&!isWeekendDay(entry.item))
    .sort((a,b)=>a.item.date.localeCompare(b.item.date))[0];
   if(next&&next.index!==selected){
    selected=next.index;
@@ -1197,8 +1205,11 @@ function activateDashboardWidgets(){
  ["widget-next","widget-timer"].forEach(id=>{
   const button=$(id);
   if(button)button.addEventListener("click",()=>{
-   const today=todayEkaterinburg(),index=payload?.days?.findIndex(day=>day.date===today)??-1;
-   if(index>=0)selectDay(index);
+   const today=todayEkaterinburg();
+   if(payload?.days?.length){
+    const todayIndex=payload.days.findIndex(day=>day.date===today&&!isWeekendDay(day));
+    selectDay(todayIndex>=0?todayIndex:preferredDayIndex(payload.days,today));
+   }
    $("schedule-section").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   });
  });
