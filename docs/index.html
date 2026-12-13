@@ -943,7 +943,7 @@ body{overscroll-behavior-y:none}
 </div>
 <script>
 const API="./schedule.json";
-let payload=null,selected=0,weekIndex=0,loadSequence=0,activeLoadController=null,userSelectedDay=false,lastEkaterinburgDate=null;
+let payload=null,selected=0,weekIndex=0,displayedWeekStart=null,loadSequence=0,activeLoadController=null,userSelectedDay=false,lastEkaterinburgDate=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SUBJECTS={"стат":"Вероятность и Статистика","рмг":"Россия: мои горизонты","рус":"Русский язык","лит":"Литература","алг":"Алгебра","геом":"Геометрия","мат":"Математика","матем":"Математика","физ":"Физика","общ":"Обществознание","биол":"Биология","ист":"История","геог":"География","иняз":"Иностранный язык","инф":"Информатика","изо":"Изобразительное искусство","муз":"Музыка","труд":"Труд (технология)","ф-ра":"Физкультура","клч":"Классный час","обзр":"Основы безопасности и защиты Родины"};
@@ -966,7 +966,7 @@ function preferredDayIndex(days,today){
  const previous=dated.sort((a,b)=>b.date.localeCompare(a.date))[0];
  return previous?.index??0;
 }
-function selectDay(index){selected=index;userSelectedDay=true;render()}
+function selectDay(index){selected=index;displayedWeekStart=weekStart(payload?.days?.[index]?.date);userSelectedDay=true;render()}
 function validPayload(data){
  if(!data||typeof data!=="object"||data.class!=="9Г"||
     !["ok","stale","unavailable"].includes(data.status)||!Array.isArray(data.days))return false;
@@ -1007,17 +1007,20 @@ function renderCalendar(){
  nav.innerHTML="";
  if(!weeks.length){$("week-label").textContent="Календарь недели";$("week-hint").textContent="Даты пока недоступны";$("week-prev").disabled=true;$("week-next").disabled=true;return}
  const selectedWeek=weekStart(payload.days[selected]?.date)||weeks[0];
- weekIndex=Math.max(0,weeks.indexOf(selectedWeek));
- const start=weeks[weekIndex],startDate=new Date(start+"T00:00:00Z");
+ if(!displayedWeekStart)displayedWeekStart=selectedWeek;
+ const start=displayedWeekStart,startDate=new Date(start+"T00:00:00Z");
  const endDate=new Date(startDate);endDate.setUTCDate(endDate.getUTCDate()+6);
  const fmt=d=>new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"}).format(d);
  $("week-label").textContent=fmt(startDate)+" - "+fmt(endDate);
  const daysInWeek=payload.days.filter(day=>weekStart(day.date)===start).length;
- $("week-hint").textContent=formatCount(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])+" · доступны только опубликованные даты";
- $("week-prev").disabled=weekIndex===0;
- $("week-next").disabled=weekIndex===weeks.length-1;
- $("week-prev").onclick=()=>{if(weekIndex>0){const target=weeks[weekIndex-1];selectDay(payload.days.findIndex(day=>weekStart(day.date)===target))}};
- $("week-next").onclick=()=>{if(weekIndex<weeks.length-1){const target=weeks[weekIndex+1];selectDay(payload.days.findIndex(day=>weekStart(day.date)===target))}};
+ $("week-hint").textContent=daysInWeek
+  ?formatCount(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])+" · доступны только опубликованные даты"
+  :"На эту неделю расписание ещё не опубликовано";
+ const firstWeek=weeks[0];
+ $("week-prev").disabled=start<=firstWeek;
+ $("week-next").disabled=false;
+ $("week-prev").onclick=()=>{const d=new Date(start+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-7);displayedWeekStart=d.toISOString().slice(0,10);render()};
+ $("week-next").onclick=()=>{const d=new Date(start+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+7);displayedWeekStart=d.toISOString().slice(0,10);render()};
  for(let i=0;i<7;i++){
   const date=new Date(startDate);date.setUTCDate(date.getUTCDate()+i);
   const iso=date.toISOString().slice(0,10),index=payload.days.findIndex(day=>day.date===iso);
@@ -1036,7 +1039,14 @@ function render(){
   box.innerHTML='<div class="empty">'+esc(payload?.message||"Расписание пока недоступно.")+'</div>';renderCalendar();return;
  }
  renderCalendar();
- const day=payload.days[selected]||payload.days[0],lessons=day.lessons||[];
+ const weekDays=payload.days.map((item,index)=>({item,index})).filter(entry=>weekStart(entry.item.date)===displayedWeekStart);
+ if(!weekDays.length){
+  box.innerHTML='<div class="empty">На эту неделю расписание ещё не опубликовано.</div>';
+  return;
+ }
+ const dayEntry=weekDays.find(entry=>entry.index===selected)||weekDays[0];
+ selected=dayEntry.index;
+ const day=dayEntry.item,lessons=day.lessons||[];
  const isWeekend=day.isSchoolDay===false||["Суббота","Воскресенье"].includes(day.weekday);
  let html='<div class="day-summary"><div><div class="day-date">'+esc(day.date?fmtFullDate(day.date):(day.weekday||"День не указан"))+'</div><div class="day-title">'+(isWeekend?"Выходной":"Занятия")+'</div></div><div class="lesson-count">'+(lessons.length?formatCount(lessons.length,["урок","урока","уроков"]):"НЕТ УРОКОВ")+'</div></div>';
  const notices=[];
