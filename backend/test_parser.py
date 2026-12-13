@@ -118,10 +118,10 @@ class ParseScheduleTests(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["lessons"][0]["subject"], "Ф-ра")
 
-    def test_nonstandard_lesson_number_is_published_without_time(self):
-        words = HEADER + NUMBERS + [w(41.8, 674.7, "9"), w(253.3, 674.7, "Проект")]
+    def test_lesson_thirteen_is_published_without_a_bell_time(self):
+        words = HEADER + NUMBERS + [w(41.8, 674.7, "13"), w(253.3, 674.7, "Проект")]
         result = parse([FakePage(words)])
-        lesson = next(item for item in result[0]["lessons"] if item["number"] == 9)
+        lesson = next(item for item in result[0]["lessons"] if item["number"] == 13)
         self.assertEqual((lesson["start"], lesson["end"]), (None, None))
 
     def test_weekend_is_marked_as_non_school_day(self):
