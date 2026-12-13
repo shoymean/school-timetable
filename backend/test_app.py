@@ -158,6 +158,29 @@ class FallbackStateTests(unittest.TestCase):
             self.assertEqual(result["days"], old["days"])
             self.assertIsNotNone(result["lastAttemptAt"])
 
+    def test_undated_refresh_is_rejected_and_previous_copy_is_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "schedule.json"
+            old = {
+                "class": "9Г", "updatedAt": datetime.now(YEKATERINBURG).isoformat(),
+                "days": [{"date": "2026-12-01", "lessons": [{"number": 1, "subject": "Физ"}]}],
+                "status": "ok", "warnings": []
+            }
+            output.write_text(json.dumps(old), encoding="utf-8")
+            undated = [{
+                "date": None, "weekday": "Вторник", "isSchoolDay": True,
+                "warnings": ["В PDF не указана дата расписания."],
+                "lessons": [{"number": 1, "subject": "Физ"}]
+            }]
+            with mock.patch.object(app, "OUT", output), mock.patch.object(
+                app, "fetch_pdf", return_value=b"%PDF"
+            ), mock.patch.object(app, "parse_schedule", return_value=undated):
+                app.main()
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(result["status"], "stale")
+            self.assertEqual(result["days"], old["days"])
+            self.assertIsNotNone(result["lastAttemptAt"])
+
     def test_expired_previous_copy_becomes_unavailable(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "schedule.json"
