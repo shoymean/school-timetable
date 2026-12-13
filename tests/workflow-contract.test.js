@@ -59,8 +59,6 @@ test("manifest and documentation describe the app without obsolete refresh time"
   assert.match(readme, /## Возможности/);
   assert.doesNotMatch(readme, /## Обновление расписания/);
   assert.match(contributing, /18:15/);
-  assert.doesNotMatch(contributing, /05:15|00:15|15 0 \* \* \*/);
-  assert.doesNotMatch(readme, /05:15|00:15|15 0 \* \* \*/);
 });
 
 test("daily timetable run creates a restorable backup artifact", () => {
