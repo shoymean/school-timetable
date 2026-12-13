@@ -10,7 +10,7 @@ WEEKDAYS = (
     "Понедельник", "Вторник", "Среда", "Четверг",
     "Пятница", "Суббота", "Воскресенье",
 )
-TIME_RE = re.compile(r"^([01]\\d|2[0-3]):[0-5]\\d$")
+TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 
 def _parse_timestamp(value, field):
@@ -34,7 +34,7 @@ def validate_payload(payload, now=None, max_age_days=None):
     if payload.get("class") != "9Г":
         raise ValueError("Неожиданный класс расписания.")
     if not isinstance(payload.get("days"), list) or not payload["days"]:
-        raise ValueErrorError("Список days пуст или имеет неверный тип.")
+        raise ValueError("Список days пуст или имеет неверный тип.")
 
     current = now or datetime.now(timezone.utc)
     if current.tzinfo is None:
