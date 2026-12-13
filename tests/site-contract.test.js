@@ -42,13 +42,10 @@ test("site entry point references its required app assets", () => {
     'if(index>=0)b.onclick=()=>selectDay(index);',
     '<span class="room-label">Кабинет</span>',
     '<span>КАБИНЕТ</span>',
-    'id="widget-count"',
-    'id="widget-break"',
     'id="widget-next"',
     'id="widget-next-room"',
     'id="widget-timer"',
     'function updateDashboardWidgets(){',
-    'function updateBreakWidget(day,now){',
     'function updateLessonTimer(day,now,state=getLessonState(day,now)){',
     'function activateDashboardWidgets(){',
     'button.addEventListener("click"',
@@ -155,23 +152,17 @@ test("static schedule cadence is not exposed in the page metrics", () => {
   assert.ok(html.includes('aria-label="Информация на сегодня"'));
 });
 
-test("dashboard widgets use the requested order and stack on mobile", () => {
+test("dashboard contains only the remaining lesson widgets", () => {
   const html = read("docs/index.html");
-  const positions = ["widget-next", "widget-timer", "widget-count", "widget-break"]
-    .map(id => html.indexOf('id="' + id + '"'));
+  const positions = ["widget-next", "widget-timer"].map(id => html.indexOf('id="' + id + '"'));
   assert.ok(positions.every(position => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-  assert.ok(!html.includes('id="widget-date"'));
+  assert.ok(!html.includes('id="widget-count"'));
+  assert.ok(!html.includes('id="widget-break"'));
+  assert.ok(!html.includes("function updateBreakWidget("));
   assert.ok(html.includes(".metrics{grid-template-columns:repeat(2,minmax(0,1fr))}"));
   assert.ok(html.includes(".metrics{grid-template-columns:1fr}"));
-  assert.ok(html.includes(".metrics>#widget-count,.metrics>#widget-break"));
-  assert.ok(html.includes("grid-template-columns:repeat(2,minmax(0,1fr))!important"));
-  assert.ok(html.includes("grid-column:auto!important"));
-  assert.ok(html.includes("width:100%!important"));
-  assert.ok(html.includes("grid-template-columns:repeat(2,minmax(0,1fr))!important"));
-  assert.ok(html.includes("grid-template-columns:minmax(0,1fr)!important"));
-  assert.ok(html.includes("grid-template-columns:minmax(0,1fr)!important"));
-  assert.ok(html.includes("grid-column:1!important"));
+  assert.ok(!html.includes(".metrics>#widget-count,.metrics>#widget-break"));
   assert.ok(!html.includes("function fmtDate("));
   assert.ok(!html.includes("DAYS_SHORT"));
   assert.ok(!html.includes("\\n.scroll-progress"));
@@ -191,33 +182,26 @@ test("date picker uses the same compact bold labels on desktop and mobile", () =
 });;
 
 
-test("mobile dashboard widgets follow the requested vertical order", () => {
+test("remaining mobile dashboard widgets keep their vertical order", () => {
   const html = read("docs/index.html");
-  const order = [
-    html.indexOf("#widget-next{order:1}"),
-    html.indexOf("#widget-timer{order:2}"),
-    html.indexOf("#widget-break{order:3}"),
-    html.indexOf("#widget-count{order:4}")
-  ];
-  assert.ok(order.every(index => index >= 0), "All four mobile widget order rules must exist.");
+  const order = [html.indexOf("#widget-next{order:1}"), html.indexOf("#widget-timer{order:2}")];
+  assert.ok(order.every(index => index >= 0));
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
 });
 
-test("dashboard separates current and next lessons, both timers, and remaining count", () => {
+test("dashboard separates current and next lessons and keeps both timers", () => {
   const html = read("docs/index.html");
   for (const fragment of [
     'id="widget-current-value"', 'id="widget-current-room"',
     'id="widget-next-value"', 'id="widget-next-room"',
     'id="widget-timer-end"', 'id="widget-timer-next"',
-    'id="widget-count-value"', 'id="widget-count-remaining"',
     'function getLessonState(day,now){',
     'item.start<=now&&now<item.end',
     'item.start>now',
     'function formatRemainingMinutes(minutes){',
     'active.end-now',
     'next.start-now',
-    'end!==null?end>now:start!==null&&start>now',
-    'Каб. "+roomText(item.lesson)'
+    'Каб. \"+roomText(item.lesson)'
   ]) assert.ok(html.includes(fragment), `Missing dashboard behavior: ${fragment}`);
 });
 test("cafeteria appears once after the ordinal lesson and other gaps show a break", () => {
@@ -256,18 +240,6 @@ test("cafeteria appears once after the ordinal lesson and other gaps show a brea
   assert.equal(state("Суббота", 9 * 60 + 45).cafeteria, null);
   assert.equal(state("Вторник", 12 * 60 + 15).breakInProgress, false);
 });
-test("lesson count is calculated directly from today's raw schedule before lesson-state widgets", () => {
-  const html = read("docs/index.html");
-  const start = html.indexOf("function updateDashboardWidgets(){");
-  const end = html.indexOf("\nfunction updateLessonTimer", start);
-  const widget = html.slice(start, end);
-  assert.ok(widget.includes('const todayLessons=Array.isArray(day?.lessons)?day.lessons:[];'));
-  assert.ok(widget.includes('formatCount(todayLessons.length,["урок","урока","уроков"])'));
-  assert.ok(widget.includes('const end=timeToMinutes(item.end),start=timeToMinutes(item.start);'));
-  assert.ok(widget.indexOf('if(count)count.textContent=') < widget.indexOf('const state=getLessonState(day,now);'));
-});
-
-
 test("today timetable highlights both the active and next lesson", () => {
   const html = read("docs/index.html");
   assert.ok(html.includes('data-lesson-index='));
@@ -278,13 +250,6 @@ test("today timetable highlights both the active and next lesson", () => {
   assert.ok(html.includes('nextBadge.textContent="СЛЕДУЮЩИЙ"'));
   assert.ok(html.includes('currentBadge.textContent="СЕЙЧАС"'));
 });
-
-test("dashboard lesson counters display both the numeric count and the correct Russian noun", () => {
-  const html = read("docs/index.html");
-  assert.ok(html.includes('formatCount(todayLessons.length,["урок","урока","уроков"])'));
-  assert.ok(html.includes('formatCount(remaining,["урок","урока","уроков"])'));
-});
-
 
 test("Russian count formatting uses correct noun forms for lesson and schedule-day counts", () => {
   const html = read("docs/index.html");
@@ -301,7 +266,5 @@ test("Russian count formatting uses correct noun forms for lesson and schedule-d
   assert.equal(format(101, forms), "101 урок");
   assert.equal(format(104, forms), "104 урока");
   assert.ok(html.includes('formatCount(lessons.length,["урок","урока","уроков"])'));
-  assert.ok(html.includes('formatCount(todayLessons.length,["урок","урока","уроков"])'));
-  assert.ok(html.includes('formatCount(remaining,["урок","урока","уроков"])'));
   assert.ok(html.includes('formatCount(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])'));
 });
