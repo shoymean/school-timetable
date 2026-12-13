@@ -814,15 +814,9 @@ body{overscroll-behavior-y:none}
 .metric:hover,.schedule-panel:hover,.hero-art-frame:hover{transform:none;box-shadow:none}
 .btn:hover{transform:none;box-shadow:none}
 
-/* Dashboard grid: four widgets in two columns on desktop. */
+/* Keep the two remaining dashboard widgets in a two-column desktop grid. */
 @media(min-width:621px){
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .metrics>#widget-count,.metrics>#widget-break{
-    grid-column:auto!important;
-    width:100%!important;
-    justify-self:stretch!important;
-    margin-inline:0!important;
-  }
 }
 @media(max-width:620px){
   .metrics{grid-template-columns:minmax(0,1fr)!important}
