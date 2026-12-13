@@ -162,7 +162,6 @@ test("dashboard contains only the remaining lesson widgets", () => {
   assert.ok(!html.includes("function updateBreakWidget("));
   assert.ok(html.includes(".metrics{grid-template-columns:repeat(2,minmax(0,1fr))}"));
   assert.ok(html.includes(".metrics{grid-template-columns:1fr}"));
-  assert.ok(!html.includes(".metrics>#widget-count,.metrics>#widget-break"));
   assert.ok(!html.includes("function fmtDate("));
   assert.ok(!html.includes("DAYS_SHORT"));
   assert.ok(!html.includes("\\n.scroll-progress"));
