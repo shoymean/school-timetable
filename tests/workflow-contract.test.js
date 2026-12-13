@@ -42,8 +42,9 @@ test("website does not poll the schedule or refresh on visibility/network events
   assert.doesNotMatch(site, /—|–/);
 });
 
-test("manifest and README accurately describe daily refresh", () => {
+test("manifest and README describe the app without a removed refresh section", () => {
   assert.doesNotMatch(manifest.description, /автоматическ/i);
-  assert.match(readme, /ежедневн/i);
-  assert.match(readme, /05:15/);
+  assert.match(readme, /## Возможности/);
+  assert.doesNotMatch(readme, /## Обновление расписания/);
+  assert.doesNotMatch(readme, /05:15/);
 });

@@ -795,11 +795,8 @@ body{overscroll-behavior-y:none}
 }
 @media(max-width:620px){
   .metrics{grid-template-columns:minmax(0,1fr);gap:10px}
-  .metrics>#widget-count{grid-column:auto;width:100%;justify-self:stretch}
   #widget-next{order:1}
   #widget-timer{order:2}
-  #widget-break{order:3}
-  #widget-count{order:4}
   .metric{padding:15px 16px}
   .metric-next{gap:7px}
   .metric-row{grid-template-columns:minmax(0,1fr) auto;padding:9px 10px}
@@ -817,24 +814,12 @@ body{overscroll-behavior-y:none}
 .metric:hover,.schedule-panel:hover,.hero-art-frame:hover{transform:none;box-shadow:none}
 .btn:hover{transform:none;box-shadow:none}
 
-/* Dashboard grid: four widgets in two columns on desktop. */
+/* Keep the two remaining dashboard widgets in a two-column desktop grid. */
 @media(min-width:621px){
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .metrics>#widget-count,.metrics>#widget-break{
-    grid-column:auto!important;
-    width:100%!important;
-    justify-self:stretch!important;
-    margin-inline:0!important;
-  }
 }
 @media(max-width:620px){
   .metrics{grid-template-columns:minmax(0,1fr)!important}
-  .metrics>#widget-count,.metrics>#widget-break{
-    grid-column:1!important;
-    width:100%!important;
-    justify-self:stretch!important;
-    margin-inline:0!important;
-  }
 }
 </style>
 </head>
@@ -887,16 +872,8 @@ body{overscroll-behavior-y:none}
   <span class="timer-line"><span class="timer-label">До начала следующего</span><strong class="timer-value" id="widget-timer-next">-</strong></span>
   <span class="timer-line"><span class="timer-label">До конца урока</span><strong class="timer-value" id="widget-timer-end">-</strong></span>
  </button>
- <button class="metric metric-action" id="widget-count" type="button" aria-label="Открыть количество и остаток уроков на сегодня">
-  <span class="metric-label">УРОКИ</span>
-  <span class="count-line"><span>Сегодня</span><strong id="widget-count-value">-</strong></span>
-  <span class="count-line"><span>Осталось</span><strong id="widget-count-remaining">-</strong></span>
- </button>
- <button class="metric metric-action" id="widget-break" type="button" aria-label="Открыть расписание и посмотреть ближайшую перемену">
-  <span class="metric-label">БЛИЖАЙШАЯ ПЕРЕМЕНА</span>
-  <span class="count-line"><span id="widget-break-label">До перемены</span><strong id="widget-break-value">-</strong></span>
-  <span class="count-line"><span>Длительность</span><strong id="widget-break-duration">-</strong></span>
- </button>
+
+
 </section>
 <section class="schedule-section" id="schedule-section">
  <div class="section-head">
@@ -1147,19 +1124,6 @@ function updateDashboardWidgets(){
  const today=todayEkaterinburg();
  const day=payload?.days?.find(item=>item.date===today);
  const now=ekaterinburgClock();
- const count=$("widget-count-value"),remainingCount=$("widget-count-remaining");
- const todayLessons=Array.isArray(day?.lessons)?day.lessons:[];
- if(count)count.textContent=day?formatCount(todayLessons.length,["урок","урока","уроков"]):"Нет данных";
- if(remainingCount){
-  if(!day)remainingCount.textContent="Нет данных";
-  else{
-   const remaining=todayLessons.filter(item=>{
-    const end=timeToMinutes(item.end),start=timeToMinutes(item.start);
-    return end!==null?end>now:start!==null&&start>now;
-   }).length;
-   remainingCount.textContent=formatCount(remaining,["урок","урока","уроков"]);
-  }
- }
  const state=getLessonState(day,now);
  const {lessons,active,next}=state;
  const currentValue=$("widget-current-value"),currentRoom=$("widget-current-room");
@@ -1184,36 +1148,6 @@ function updateDashboardWidgets(){
   setLesson(nextValue,nextRoom,next,lessons.length?"Больше нет":"Сегодня уроков нет");
  }
  updateLessonTimer(day,now,state);
- updateBreakWidget(day,now);
-}
-function updateBreakWidget(day,now){
- const label=$("widget-break-label"),value=$("widget-break-value"),duration=$("widget-break-duration");
- if(!label||!value||!duration)return;
- const lessons=(day?.lessons||[]).map(lesson=>({
-  start:timeToMinutes(lesson.start),end:timeToMinutes(lesson.end)
- })).filter(item=>item.start!==null&&item.end!==null&&item.end>item.start)
-  .sort((a,b)=>a.start-b.start);
- if(!day||lessons.length<2){
-  label.textContent="До перемены";value.textContent=day?"Нет данных":"Нет данных";duration.textContent="-";return;
- }
- const breaks=[];
- for(let i=0;i<lessons.length-1;i++){
-  const start=lessons[i].end,end=lessons[i+1].start;
-  if(end>start)breaks.push({start,end});
- }
- const current=breaks.find(item=>item.start<=now&&now<item.end);
- const upcoming=current||breaks.find(item=>item.start>now);
- if(!upcoming){
-  label.textContent="До перемены";value.textContent="Перемены закончились";duration.textContent="-";return;
- }
- if(current){
-  label.textContent="До конца перемены";
-  value.textContent=formatRemainingMinutes(current.end-now);
- }else{
-  label.textContent="До перемены";
-  value.textContent=formatRemainingMinutes(upcoming.start-now);
- }
- duration.textContent=(upcoming.end-upcoming.start)+" мин";
 }
 function updateLessonTimer(day,now,state=getLessonState(day,now)){
  const endValue=$("widget-timer-end"),nextValue=$("widget-timer-next");
@@ -1260,7 +1194,7 @@ function updateCurrentLesson(){
  updateDashboardWidgets();
 }
 function activateDashboardWidgets(){
- ["widget-count","widget-next","widget-timer","widget-break"].forEach(id=>{
+ ["widget-next","widget-timer"].forEach(id=>{
   const button=$(id);
   if(button)button.addEventListener("click",()=>{
    const today=todayEkaterinburg(),index=payload?.days?.findIndex(day=>day.date===today)??-1;
