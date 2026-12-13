@@ -948,7 +948,8 @@ function preferredDayIndex(days,today){
  const upcoming=dated.filter(item=>item.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
  if(upcoming)return upcoming.index;
  const previous=dated.sort((a,b)=>b.date.localeCompare(a.date))[0];
- return previous?.index??days.findIndex(day=>!isWeekendDay(day))>=0?previous?.index??days.findIndex(day=>!isWeekendDay(day)):0;
+ const firstSchoolDay=days.findIndex(day=>!isWeekendDay(day));
+ return previous?.index??(firstSchoolDay>=0?firstSchoolDay:0);
 }
 function selectDay(index){selected=index;displayedWeekStart=weekStart(payload?.days?.[index]?.date);userSelectedDay=true;render()}
 function validPayload(data){
