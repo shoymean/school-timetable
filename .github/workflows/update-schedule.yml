@@ -13,13 +13,14 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          persist-credentials: true
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -27,34 +28,38 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
 
-      - name: Install dependencies
-        run: python -m pip install --requirement backend/requirements.txt
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
 
-      - name: Run backend tests
-        run: python -m unittest discover -s backend -p "test_*.py"
+      - name: Install dependencies
+        run: |
+          python -m pip install --requirement backend/requirements.txt
+          python -m pip install --disable-pip-version-check pip-audit==2.10.1
+
+      - name: Run Python tests
+        run: python -m unittest discover -s backend -p "test_*.py" -v
+
+      - name: Audit Python dependencies
+        run: pip-audit --requirement backend/requirements.txt
+
+      - name: Check JavaScript and run tests
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("docs/index.html").read_text(encoding="utf-8")
+          script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+          Path("/tmp/frontend.js").write_text(script, encoding="utf-8")
+          PY
+          node --check /tmp/frontend.js
+          node --check docs/sw.js
+          node --test tests/*.test.js
 
       - name: Download and parse the timetable
         run: python backend/app.py
 
-      - name: Verify the update
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          data = json.loads(Path("docs/schedule.json").read_text(encoding="utf-8"))
-          if data.get("status") != "ok":
-              raise SystemExit(
-                  f"Unable to retrieve current data: status={data.get('status')!r}; "
-                  f"message={data.get('message')!r}"
-              )
-          if not data.get("days") or not any(day.get("lessons") for day in data["days"]):
-              raise SystemExit("The timetable contains no lessons.")
-          print(
-              f"Verified {len(data['days'])} day(s) and "
-              f"{sum(len(day.get('lessons', [])) for day in data['days'])} lesson(s)."
-          )
-          PY
+      - name: Validate timetable before publication
+        run: python backend/validate_schedule.py docs/schedule.json --max-age-days 1
 
       - name: Publish timetable data
         run: |
@@ -67,12 +72,11 @@ jobs:
           fi
           git commit -m "Manually update timetable data"
           for attempt in 1 2 3; do
-            if git push; then
+            if git push origin HEAD:main; then
               exit 0
             fi
-            if ! git pull --rebase --autostash origin main; then
-              git rebase --abort || true
-            fi
+            git fetch origin main
+            git rebase origin/main
             if [ "$attempt" -lt 3 ]; then
               sleep 5
             fi
