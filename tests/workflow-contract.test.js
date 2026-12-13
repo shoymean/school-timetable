@@ -25,7 +25,7 @@ test("timetable workflow can only be started manually", () => {
   assert.match(workflow, /git push/);
   assert.match(workflow, /group:\s*update-timetable/);
   assert.match(workflow, /cancel-in-progress:\s*false/);
-  assert.match(workflow, /timeout-minutes:\s*10/);
+  assert.match(workflow, /timeout-minutes:\s*15/);
 });
 
 test("website does not poll the schedule or refresh on visibility/network events", () => {
