@@ -1,6 +1,5 @@
 const assert = require("node:assert/strict");
 const { chromium, firefox, webkit } = require("playwright");
-const path = require("node:path");
 
 const engines = { chromium, firefox, webkit };
 
@@ -35,9 +34,29 @@ const engines = { chromium, firefox, webkit };
 
       const next = page.locator("#week-next");
       const previous = page.locator("#week-prev");
-      await next.click();
-      await previous.click();
-      assert.ok(await page.locator("#week-label").textContent());
+      const weekLabel = page.locator("#week-label");
+      const initialWeek = (await weekLabel.textContent()).trim();
+      if (await next.isEnabled()) {
+        await next.click();
+        await page.waitForFunction(
+          initial => document.querySelector("#week-label").textContent.trim() !== initial,
+          initialWeek
+        );
+        await previous.click();
+      } else {
+        assert.equal(await next.isDisabled(), true,
+          "next-week control must be disabled when no later schedule exists");
+        assert.equal(await previous.isEnabled(), true,
+          "previous-week control must remain available");
+        await previous.click();
+        await page.waitForFunction(
+          initial => document.querySelector("#week-label").textContent.trim() !== initial,
+          initialWeek
+        );
+        await next.click();
+      }
+      assert.equal((await weekLabel.textContent()).trim(), initialWeek,
+        "week navigation must return to the original week");
 
       await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
       const audit = await page.evaluate(async () => {
