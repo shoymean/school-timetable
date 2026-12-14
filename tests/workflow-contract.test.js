@@ -63,7 +63,7 @@ test("manifest and documentation describe the app without obsolete refresh time"
 
 test("daily timetable run creates a restorable backup artifact", () => {
   assert.match(workflow, /upload-artifact/);
-  assert.match(workflow, /retention-days: 90/);
+  assert.match(workflow, /retention-days: 30/);
   assert.match(workflow, /download-artifact/);
   assert.match(workflow, /cmp docs\/schedule\.json/);
 });
