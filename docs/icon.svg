@@ -1,11 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Расписание 9Г</title><desc id="desc">Иконка класса 9Г.</desc>
-<defs><linearGradient id="bg" x1="50" y1="20" x2="460" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#182230"/><stop offset=".52" stop-color="#0a0e14"/><stop offset="1" stop-color="#050609"/></linearGradient><linearGradient id="mark" x1="100" y1="100" x2="410" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#c2cfdd"/><stop offset="1" stop-color="#748ba5"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="20"/></filter></defs>
-<rect width="512" height="512" rx="112" fill="#050609"/><rect x="24" y="24" width="464" height="464" rx="94" fill="url(#bg)" stroke="#344356" stroke-width="3"/>
-<path d="M72 150H440" stroke="#9aafc5" stroke-opacity=".13" stroke-width="2"/><path d="M72 362H440" stroke="#9aafc5" stroke-opacity=".13" stroke-width="2"/>
-<circle cx="256" cy="250" r="155" fill="#9aafc5" opacity=".07" filter="url(#shadow)"/>
-<path d="M124 118H388" stroke="url(#mark)" stroke-width="9" stroke-linecap="round" opacity=".8"/>
-<text x="256" y="306" text-anchor="middle" fill="#e7edf3" font-family="Manrope,Arial,sans-serif" font-size="170" font-weight="800" letter-spacing="-14">9Г</text>
-<rect x="124" y="384" width="94" height="7" rx="3.5" fill="#9aafc5" opacity=".65"/>
-<circle cx="388" cy="388" r="7" fill="#9aafc5"/>
+<title id="title">Расписание 9Г</title><desc id="desc">Неоновая иконка расписания с календарём и часами.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061a3a"/><stop offset=".58" stop-color="#080d22"/><stop offset="1" stop-color="#160d3b"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55e4ff"/><stop offset=".52" stop-color="#397dff"/><stop offset="1" stop-color="#9b5cff"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174f9b"/><stop offset="1" stop-color="#151b58"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+ </defs>
+ <rect width="512" height="512" fill="url(#bg)"/>
+ <path d="M-30 170 180-40M-20 440 450-30M250 550 560 240" stroke="#347cff" stroke-opacity=".16" stroke-width="42"/>
+ <circle cx="245" cy="248" r="205" fill="#287dff" opacity=".14" filter="url(#glow)"/>
+ <rect x="76" y="106" width="360" height="326" rx="56" fill="url(#glass)" stroke="url(#edge)" stroke-width="10"/>
+ <path d="M156 105V65M356 105V65" stroke="url(#edge)" stroke-width="28" stroke-linecap="round"/>
+ <path d="M92 176H420" stroke="#68dfff" stroke-opacity=".22" stroke-width="3"/>
+ <text x="250" y="285" text-anchor="middle" fill="#f3f8ff" font-family="Arial,sans-serif" font-size="154" font-weight="900" letter-spacing="-13">9Г</text>
+ <g fill="#2865d8" stroke="#4aaeff" stroke-opacity=".6" stroke-width="2">
+  <rect x="112" y="326" width="66" height="43" rx="8"/><rect x="190" y="326" width="66" height="43" rx="8"/><rect x="268" y="326" width="66" height="43" rx="8"/>
+  <rect x="112" y="379" width="66" height="28" rx="7"/><rect x="190" y="379" width="66" height="28" rx="7"/><rect x="268" y="379" width="66" height="28" rx="7"/>
+ </g>
+ <rect x="190" y="326" width="66" height="43" rx="8" fill="#36bfff" stroke="#9beeff" stroke-width="2"/>
+ <circle cx="367" cy="369" r="79" fill="#080f2b" stroke="url(#edge)" stroke-width="13"/>
+ <circle cx="367" cy="369" r="62" fill="none" stroke="#68dfff" stroke-opacity=".18" stroke-width="2"/>
+ <path d="M367 326V369L407 348" fill="none" stroke="#e8f7ff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="367" cy="369" r="8" fill="#e8f7ff"/>
 </svg>

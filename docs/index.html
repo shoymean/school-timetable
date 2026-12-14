@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050609">
+<meta name="theme-color" content="#070b1a">
 <meta name="description" content="Расписание уроков 9Г, время занятий и кабинеты.">
 <meta name="author" content="@shoymean">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -821,6 +821,133 @@ body{overscroll-behavior-y:none}
 @media(max-width:620px){
   .metrics{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* ShockProject-inspired visual refresh: neon blue/violet, glass panels, deep navy. */
+:root{
+ --bg:#050817;--surface:#080e1d;--surface-2:#0d1730;--surface-3:#142344;
+ --ink:#f2f6ff;--muted:#a9b8d2;--muted-2:#7889a9;--line:#24365a;
+ --accent:#48c9ff;--accent-strong:#477bff;--accent-dim:#48c9ff20;
+ --good:#6ee7c8;--warn:#ffd38b;--warn-bg:#211b24;
+ --violet:#8b5cf6;
+}
+html,body{background-color:var(--bg)}
+body{
+ background:
+  radial-gradient(ellipse at 12% 4%,#123c8066 0,transparent 34%),
+  radial-gradient(ellipse at 88% 18%,#5627a944 0,transparent 31%),
+  radial-gradient(ellipse at 50% 70%,#102b5540 0,transparent 48%),
+  linear-gradient(135deg,#050817 0%,#070b1a 52%,#09091c 100%);
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;
+ background:repeating-linear-gradient(135deg,transparent 0 78px,#4a8dff0b 79px 80px,transparent 81px 158px);
+}
+.topbar{border-color:#26395d;position:relative}
+.topbar:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#48c9ff88,#8b5cf688,transparent)}
+.brand-mark,.panel-mark{
+ background:linear-gradient(135deg,#54dcff 0%,#397cff 52%,#8755ff 100%);
+ color:#061022;box-shadow:0 0 24px #398bff55,0 0 48px #6d4cff22;
+}
+.brand-name{letter-spacing:-.045em}
+.brand-sub{color:#8ba3c9}
+.eyebrow,.section-kicker{color:#66d7ff}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#48c9ff;box-shadow:0 0 13px #48c9ff}
+h1 span{
+ background:linear-gradient(100deg,#67e3ff 0%,#4c91ff 48%,#a27aff 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy{color:#b4c3dd}
+.btn{border-color:#2a3d66;background:linear-gradient(145deg,#101d39,#0b1429);color:#eaf3ff;border-radius:12px}
+.btn:hover{border-color:#58caff;box-shadow:0 10px 28px #267fff2b}
+.btn-primary{background:linear-gradient(110deg,#43d4ff 0%,#397cff 58%,#8758ff 100%);border:0;color:#061022;box-shadow:0 8px 26px #397cff45}
+.btn-primary:hover{background:linear-gradient(110deg,#7ce8ff,#6398ff 58%,#aa86ff);border:0}
+.hero-art-frame{
+ border:1px solid #4774bc88;border-radius:24px;
+ background:linear-gradient(145deg,#08152ad9,#080d1ce8),url("./hero.svg") center/cover;
+ box-shadow:0 28px 90px #000b,0 0 45px #286dff24,inset 0 0 35px #398bff0b;
+}
+.hero-art-frame:before{border-color:#5acbff24}
+.art-top{border-color:#2b3d60;color:#8da4ca}
+.art-lights i:first-child{background:#48c9ff;box-shadow:0 0 10px #48c9ff}
+.art-title span{color:#67d9ff}
+.art-day{background:#0d1830;border-color:#263c65}
+.art-day.active{background:linear-gradient(145deg,#123b70,#28245e);border-color:#4bcfff;box-shadow:0 0 22px #398bff20}
+.art-day.active b,.art-day.active strong{color:#8ce8ff}
+.art-status{color:#70e8cf}
+.art-status:before{background:#55e7cb;box-shadow:0 0 10px #55e7cb}
+.metric{
+ border:1px solid #2c416d;border-radius:16px;
+ background:linear-gradient(145deg,#101d39e8,#0a1227f0);
+ box-shadow:0 14px 36px #0004,inset 0 1px #ffffff08;
+}
+.metric-action:hover,.metric-action:focus-visible{border-color:#55cfff;background:linear-gradient(145deg,#142b50,#101b39);box-shadow:0 14px 34px #246dff26}
+.metric-row,.timer-line,.count-line{border-color:#304a79;background:linear-gradient(110deg,#122544,#111a36)}
+.metric-row-room{border-color:#3e80c7;background:#173d69;color:#dff7ff}
+.metric-row-value,.timer-value,.count-line strong{color:#f2f7ff}
+.metric-next .metric-detail{color:#a7d8f4}
+.section-head{margin-bottom:24px}
+h2{letter-spacing:-.055em}
+.section-caption{color:#a8b8d3}
+.schedule-panel{
+ border:1px solid #36568b;border-radius:20px;
+ background:linear-gradient(145deg,#101d38 0%,#0b142b 52%,#090e20 100%);
+ box-shadow:0 25px 85px #0009,0 0 38px #286dff18,inset 0 1px #ffffff09;
+}
+.panel-top{border-color:#2b416b}
+.panel-name{color:#f0f6ff}
+.panel-mark{border-radius:8px}
+.panel-code{color:#89a1c8}
+.calendar-bar{border-color:#293e67}
+.calendar-info strong{color:#eef5ff}
+.calendar-info span{color:#8ea4c9}
+.calendar-arrow{border:1px solid #304a79!important;background:#101d39!important;color:#b9d8ff!important;border-radius:10px!important}
+.calendar-arrow:not(:disabled):hover{border-color:#50cfff!important;color:#75e3ff!important;background:#142b50!important}
+.daynav{border-color:#293e67}
+.daynav button{border:1px solid #263d66;background:#0d1830;color:#9eb2d4;border-radius:11px}
+.daynav button:hover{border-color:#48c9ff;background:#142849;color:#f2f7ff}
+.daynav button.active{border-color:#48c9ff;background:linear-gradient(135deg,#123c69,#29245d);color:#8ce8ff;box-shadow:0 0 22px #328bff24,inset 0 0 0 1px #ffffff0a}
+.daynav button.today:not(.active){border-color:#815bdb;color:#c5aaff}
+.day-summary{border-color:#263c64}
+.day-date{color:#91a7ca}
+.day-title{color:#f2f6ff}
+.lesson-count{border-color:#3d70aa;background:#11294a;color:#7ce1ff;border-radius:9px}
+.table-head{color:#8da4c9}
+.lesson{border-color:#263b61;border-radius:10px}
+.lesson:hover{background:#398bff12}
+.lesson-no{color:#63d7ff}
+.subject{color:#f1f6ff}
+.time,.room{color:#aebfda}
+.notice{border-color:#80633e66;background:#251f27;color:#ffdaa0;border-radius:11px}
+.statusline{color:#8fa4c7}
+.statusline.ok:before{background:#65e8c9;box-shadow:0 0 10px #65e8c9}
+.footer{border-color:#26395d;color:#8195b8}
+.footer-contact{
+ border:1px solid #3b6099;border-radius:18px;
+ background:linear-gradient(130deg,#14294a,#101b39 60%,#211943);
+ box-shadow:0 18px 48px #0006,0 0 32px #367dff18;
+}
+.footer-contact strong{color:#f2f7ff}
+.footer-contact p{color:#b8c9e5}
+.footer-contact a{color:#77dcff;text-decoration-color:#477bff}
+.owner-tag{color:#74dcff!important}
+.owner-refresh{opacity:.72}
+.owner-refresh small{color:#7588ad}
+.scroll-progress{background:linear-gradient(90deg,#48d7ff,#477bff,#9a65ff)}
+::selection{background:#397cff66;color:#fff}
+@media(max-width:620px){
+ .topbar{border-color:#26395d}
+ .hero{padding-top:42px}
+ .hero-art-frame{border-radius:19px}
+ .metric{border-radius:14px}
+ .schedule-panel{border-radius:16px}
+ .daynav{justify-content:flex-start}
+ .lesson{border-radius:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .brand-mark{animation:brand-pulse 4s ease-in-out infinite}
+ @keyframes brand-pulse{0%,100%{box-shadow:0 0 20px #398bff45}50%{box-shadow:0 0 30px #398bff77,0 0 45px #8755ff33}}
+}
+
 </style>
 </head>
 <body>
@@ -835,8 +962,8 @@ body{overscroll-behavior-y:none}
 <main>
 <section class="hero">
  <div>
-  <div class="eyebrow">РАСПИСАНИЕ / 9Г</div>
-  <h1>Учебная неделя.<br><span>План каждого дня.</span></h1>
+  <div class="eyebrow">DIGITAL TIMETABLE / 9Г</div>
+  <h1>Учебная неделя.<br><span>Всё под контролем.</span></h1>
   <p class="hero-copy">Уроки, время занятий и кабинеты на каждый день. Данные берутся с официального сайта школы.</p>
   <div class="hero-actions">
    <a class="btn btn-primary" href="#schedule-section">К расписанию</a>
