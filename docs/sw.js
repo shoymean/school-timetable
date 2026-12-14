@@ -1,6 +1,6 @@
-const CACHE = "timetable-9g-v40";
+const CACHE = "timetable-9g-v41";
 const GOOD_CACHE = "timetable-9g-last-good-v1";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./hero.svg"];
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./hero.svg", "./theme.css", "./preview.svg"];
 const SCHEDULE_URL = new URL("./schedule.json", self.registration.scope).href;
 const SCHEDULE_PATH = new URL(SCHEDULE_URL).pathname;
 const STATIC_URLS = new Set(ASSETS.map(asset => new URL(asset, self.registration.scope).href));

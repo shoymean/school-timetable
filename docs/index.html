@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b1a">
-<meta name="description" content="Расписание уроков 9Г, время занятий и кабинеты.">
+<meta name="theme-color" content="#090909"><meta name="color-scheme" content="dark">
+<meta name="description" content="Расписание 9Г: занятия, время, кабинеты и статус уроков на текущую неделю.">
 <meta name="author" content="@shoymean">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <meta property="og:title" content="Расписание 9Г">
-<meta property="og:description" content="Уроки на неделю, время занятий и кабинеты.">
+<meta property="og:description" content="Расписание 9Г: занятия, время, кабинеты и статус уроков на текущую неделю.">
 <meta property="og:image" content="./preview.svg">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -949,6 +949,7 @@ h2{letter-spacing:-.055em}
 }
 
 </style>
+<link rel="stylesheet" href="./theme.css">
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -962,12 +963,12 @@ h2{letter-spacing:-.055em}
 <main>
 <section class="hero">
  <div>
-  <div class="eyebrow">DIGITAL TIMETABLE / 9Г</div>
-  <h1>Учебная неделя.<br><span>Всё под контролем.</span></h1>
-  <p class="hero-copy">Уроки, время занятий и кабинеты на каждый день. Данные берутся с официального сайта школы.</p>
+  <div class="eyebrow">SCHOOL / 9Г <span class="eyebrow-index">— 01</span></div>
+  <h1>Расписание<br><span>на неделю.</span></h1>
+  <p class="hero-copy">Актуальные занятия, время и кабинеты 9Г. Выберите день и сразу посмотрите, что идёт сейчас и что дальше.</p>
   <div class="hero-actions">
-   <a class="btn btn-primary" href="#schedule-section">К расписанию</a>
-   <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">О проекте</a>
+   <a class="btn btn-primary" href="#schedule-section">Открыть расписание</a>
+   <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
   </div>
  </div>
  <div class="hero-art" aria-hidden="true">
@@ -990,27 +991,27 @@ h2{letter-spacing:-.055em}
 </section>
 <section class="metrics" aria-label="Информация на сегодня">
  <button class="metric metric-action metric-next" id="widget-next" type="button" aria-label="Открыть текущий и следующий урок">
-  <span class="metric-label">СЕЙЧАС</span>
+  <span class="metric-label">01 / УРОКИ</span>
   <span class="metric-row"><span class="metric-row-label">Сейчас</span><strong class="metric-row-value" id="widget-current-value">Проверяем…</strong><span class="metric-row-room" id="widget-current-room"></span></span>
   <span class="metric-row"><span class="metric-row-label">Следующий</span><strong class="metric-row-value" id="widget-next-value">Проверяем…</strong><span class="metric-row-room" id="widget-next-room"></span></span>
  </button>
  <button class="metric metric-action" id="widget-timer" type="button" aria-label="Открыть расписание и посмотреть оба таймера">
-  <span class="metric-label">ТАЙМЕР УРОКА</span>
-  <span class="timer-line"><span class="timer-label">До начала следующего</span><strong class="timer-value" id="widget-timer-next">-</strong></span>
-  <span class="timer-line"><span class="timer-label">До конца урока</span><strong class="timer-value" id="widget-timer-end">-</strong></span>
+  <span class="metric-label">02 / ТАЙМИНГ</span>
+  <span class="timer-line"><span class="timer-label">ДО СЛЕДУЮЩЕГО</span><strong class="timer-value" id="widget-timer-next">-</strong></span>
+  <span class="timer-line"><span class="timer-label">ДО КОНЦА</span><strong class="timer-value" id="widget-timer-end">-</strong></span>
  </button>
 
 
 </section>
 <section class="schedule-section" id="schedule-section">
  <div class="section-head">
-  <div><div class="section-kicker">УЧЕБНАЯ НЕДЕЛЯ / 01</div><h2>План занятий</h2></div>
-  <p class="section-caption">Нажмите на день недели, чтобы открыть список уроков и кабинетов.</p>
+  <div><div class="section-kicker">РАСПИСАНИЕ / 01</div><h2>Учебная неделя</h2></div>
+  <p class="section-caption">Выберите дату — ниже появятся предметы, время и номера кабинетов.</p>
  </div>
  <div class="schedule-panel">
   <div class="panel-top">
-   <div class="panel-name"><span class="panel-mark">9Г</span> Учебный план класса</div>
-   <div class="panel-code">9Г / ДАННЫЕ НЕДЕЛИ</div>
+   <div class="panel-name"><span class="panel-mark">9Г</span> РАСПИСАНИЕ КЛАССА</div>
+   <div class="panel-code">CLASS 9Г / WEEK VIEW</div>
   </div>
   <div class="calendar-bar">
    <button class="calendar-arrow" id="week-prev" type="button" aria-label="Предыдущая неделя" disabled>‹</button>
@@ -1030,17 +1031,17 @@ h2{letter-spacing:-.055em}
 </section>
 </main>
 <section class="footer-contact" aria-label="Обратная связь">
- <strong>Нашли ошибку или есть предложение?</strong>
- <p>Напишите в Telegram: <a href="https://t.me/ozafi" target="_blank" rel="noopener noreferrer">@ozafi</a>.</p>
+ <strong>Нашли неточность?</strong>
+ <p>Сообщите об ошибке или предложении: <a href="https://t.me/ozafi" target="_blank" rel="noopener noreferrer">@ozafi</a>.</p>
 </section>
 <div class="owner-refresh">
- <a class="btn" href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml" target="_blank" rel="noopener noreferrer" aria-label="Открыть ручное обновление расписания в GitHub Actions">Обновить расписание · владелец</a>
+ <a class="btn" href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml" target="_blank" rel="noopener noreferrer" aria-label="Открыть ручное обновление расписания в GitHub Actions">Ручное обновление · владелец</a>
  <small>Доступно владельцу и участникам с правом записи.</small>
 </div>
 <footer class="footer">
- <span>9Г · РАСПИСАНИЕ</span>
+ <span>9Г / TIMETABLE</span>
  <div class="footer-links">
-  <a href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">РЕПОЗИТОРИЙ ↗</a>
+  <a href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
   <a class="owner-tag" href="https://github.com/shoymean" target="_blank" rel="noopener noreferrer">@shoymean</a>
  </div>
 </footer>
@@ -1385,6 +1386,25 @@ function initMotion(){
   updateProgress();
  }
 }
+function initPaletteSwitch(){
+ const root=document.documentElement;
+ const buttons=[...document.querySelectorAll("[data-palette]")];
+ let saved="lime";
+ try{saved=localStorage.getItem("timetable-palette")||"lime"}catch{}
+ const apply=value=>{
+  const palette=value==="amber"?"amber":"lime";
+  root.dataset.palette=palette;
+  buttons.forEach(button=>{
+   const active=button.dataset.palette===palette;
+   button.classList.toggle("is-active",active);
+   button.setAttribute("aria-pressed",String(active));
+  });
+  try{localStorage.setItem("timetable-palette",palette)}catch{}
+ };
+ buttons.forEach(button=>button.addEventListener("click",()=>apply(button.dataset.palette)));
+ apply(saved);
+}
+initPaletteSwitch();
 initMotion();
 activateDashboardWidgets();
 updateDashboardWidgets();
