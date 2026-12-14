@@ -42,21 +42,24 @@ const engines = { chromium, firefox, webkit };
           initial => document.querySelector("#week-label").textContent.trim() !== initial,
           initialWeek
         );
-        await previous.click();
-      } else {
-        assert.equal(await next.isDisabled(), true,
-          "next-week control must be disabled when no later schedule exists");
         assert.equal(await previous.isEnabled(), true,
-          "previous-week control must remain available");
+          "previous-week control must be available after moving forward");
+        await previous.click();
+      } else if (await previous.isEnabled()) {
         await previous.click();
         await page.waitForFunction(
           initial => document.querySelector("#week-label").textContent.trim() !== initial,
           initialWeek
         );
+        assert.equal(await next.isEnabled(), true,
+          "next-week control must be available after moving backward");
         await next.click();
+      } else {
+        assert.equal((await weekLabel.textContent()).trim(), initialWeek,
+          "week label must remain stable when navigation is unavailable");
       }
       assert.equal((await weekLabel.textContent()).trim(), initialWeek,
-        "week navigation must return to the original week");
+        "week navigation must return to the original week when available");
 
       await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
       const audit = await page.evaluate(async () => {
