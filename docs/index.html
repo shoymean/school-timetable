@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-palette="rose">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1393,10 +1393,10 @@ function initMotion(){
 function initPaletteSwitch(){
  const root=document.documentElement;
  const buttons=[...document.querySelectorAll("[data-palette]")];
- let saved="lime";
- try{saved=localStorage.getItem("timetable-palette")||"lime"}catch{}
+ let saved="rose";
+ try{saved=localStorage.getItem("timetable-palette")||"rose"}catch{}
  const apply=value=>{
-  const palette=value==="amber"?"amber":"lime";
+  const palette=value==="graphite"?"graphite":"rose";
   root.dataset.palette=palette;
   buttons.forEach(button=>{
    const active=button.dataset.palette===palette;
