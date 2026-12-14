@@ -1,24 +1,36 @@
 {
   "name": "Расписание 9Г",
   "short_name": "9Г",
-  "description": "Расписание 9Г: занятия, время и кабинеты на учебную неделю.",
+  "description": "Уроки на неделю, кабинеты, таймеры и сохранённое расписание без интернета.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090809",
-  "theme_color": "#090809",
+  "background_color": "#050609",
+  "theme_color": "#050609",
   "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-180.png",
-      "sizes": "180x180",
-      "type": "image/png",
       "purpose": "any"
     }
   ]

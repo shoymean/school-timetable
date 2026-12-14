@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090809"><meta name="color-scheme" content="dark">
-<meta name="description" content="Расписание 9Г: занятия, время, кабинеты и статус уроков на текущую неделю.">
+<meta name="theme-color" content="#050609">
+<meta name="description" content="Расписание уроков 9Г, время занятий и кабинеты.">
 <meta name="author" content="@shoymean">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <meta property="og:title" content="Расписание 9Г">
-<meta property="og:description" content="Расписание 9Г: занятия, время, кабинеты и статус уроков на текущую неделю.">
+<meta property="og:description" content="Уроки на неделю, время занятий и кабинеты.">
 <meta property="og:image" content="./preview.svg">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -821,135 +821,7 @@ body{overscroll-behavior-y:none}
 @media(max-width:620px){
   .metrics{grid-template-columns:minmax(0,1fr)!important}
 }
-
-/* ShockProject-inspired visual refresh: neon blue/violet, glass panels, deep navy. */
-:root{
- --bg:#050817;--surface:#080e1d;--surface-2:#0d1730;--surface-3:#142344;
- --ink:#f2f6ff;--muted:#a9b8d2;--muted-2:#7889a9;--line:#24365a;
- --accent:#48c9ff;--accent-strong:#477bff;--accent-dim:#48c9ff20;
- --good:#6ee7c8;--warn:#ffd38b;--warn-bg:#211b24;
- --violet:#8b5cf6;
-}
-html,body{background-color:var(--bg)}
-body{
- background:
-  radial-gradient(ellipse at 12% 4%,#123c8066 0,transparent 34%),
-  radial-gradient(ellipse at 88% 18%,#5627a944 0,transparent 31%),
-  radial-gradient(ellipse at 50% 70%,#102b5540 0,transparent 48%),
-  linear-gradient(135deg,#050817 0%,#070b1a 52%,#09091c 100%);
-}
-body:before{
- content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;
- background:repeating-linear-gradient(135deg,transparent 0 78px,#4a8dff0b 79px 80px,transparent 81px 158px);
-}
-.topbar{border-color:#26395d;position:relative}
-.topbar:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#48c9ff88,#8b5cf688,transparent)}
-.brand-mark,.panel-mark{
- background:linear-gradient(135deg,#54dcff 0%,#397cff 52%,#8755ff 100%);
- color:#061022;box-shadow:0 0 24px #398bff55,0 0 48px #6d4cff22;
-}
-.brand-name{letter-spacing:-.045em}
-.brand-sub{color:#8ba3c9}
-.eyebrow,.section-kicker{color:#66d7ff}
-.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#48c9ff;box-shadow:0 0 13px #48c9ff}
-h1 span{
- background:linear-gradient(100deg,#67e3ff 0%,#4c91ff 48%,#a27aff 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero-copy{color:#b4c3dd}
-.btn{border-color:#2a3d66;background:linear-gradient(145deg,#101d39,#0b1429);color:#eaf3ff;border-radius:12px}
-.btn:hover{border-color:#58caff;box-shadow:0 10px 28px #267fff2b}
-.btn-primary{background:linear-gradient(110deg,#43d4ff 0%,#397cff 58%,#8758ff 100%);border:0;color:#061022;box-shadow:0 8px 26px #397cff45}
-.btn-primary:hover{background:linear-gradient(110deg,#7ce8ff,#6398ff 58%,#aa86ff);border:0}
-.hero-art-frame{
- border:1px solid #4774bc88;border-radius:24px;
- background:linear-gradient(145deg,#08152ad9,#080d1ce8),url("./hero.svg") center/cover;
- box-shadow:0 28px 90px #000b,0 0 45px #286dff24,inset 0 0 35px #398bff0b;
-}
-.hero-art-frame:before{border-color:#5acbff24}
-.art-top{border-color:#2b3d60;color:#8da4ca}
-.art-lights i:first-child{background:#48c9ff;box-shadow:0 0 10px #48c9ff}
-.art-title span{color:#67d9ff}
-.art-day{background:#0d1830;border-color:#263c65}
-.art-day.active{background:linear-gradient(145deg,#123b70,#28245e);border-color:#4bcfff;box-shadow:0 0 22px #398bff20}
-.art-day.active b,.art-day.active strong{color:#8ce8ff}
-.art-status{color:#70e8cf}
-.art-status:before{background:#55e7cb;box-shadow:0 0 10px #55e7cb}
-.metric{
- border:1px solid #2c416d;border-radius:16px;
- background:linear-gradient(145deg,#101d39e8,#0a1227f0);
- box-shadow:0 14px 36px #0004,inset 0 1px #ffffff08;
-}
-.metric-action:hover,.metric-action:focus-visible{border-color:#55cfff;background:linear-gradient(145deg,#142b50,#101b39);box-shadow:0 14px 34px #246dff26}
-.metric-row,.timer-line,.count-line{border-color:#304a79;background:linear-gradient(110deg,#122544,#111a36)}
-.metric-row-room{border-color:#3e80c7;background:#173d69;color:#dff7ff}
-.metric-row-value,.timer-value,.count-line strong{color:#f2f7ff}
-.metric-next .metric-detail{color:#a7d8f4}
-.section-head{margin-bottom:24px}
-h2{letter-spacing:-.055em}
-.section-caption{color:#a8b8d3}
-.schedule-panel{
- border:1px solid #36568b;border-radius:20px;
- background:linear-gradient(145deg,#101d38 0%,#0b142b 52%,#090e20 100%);
- box-shadow:0 25px 85px #0009,0 0 38px #286dff18,inset 0 1px #ffffff09;
-}
-.panel-top{border-color:#2b416b}
-.panel-name{color:#f0f6ff}
-.panel-mark{border-radius:8px}
-.panel-code{color:#89a1c8}
-.calendar-bar{border-color:#293e67}
-.calendar-info strong{color:#eef5ff}
-.calendar-info span{color:#8ea4c9}
-.calendar-arrow{border:1px solid #304a79!important;background:#101d39!important;color:#b9d8ff!important;border-radius:10px!important}
-.calendar-arrow:not(:disabled):hover{border-color:#50cfff!important;color:#75e3ff!important;background:#142b50!important}
-.daynav{border-color:#293e67}
-.daynav button{border:1px solid #263d66;background:#0d1830;color:#9eb2d4;border-radius:11px}
-.daynav button:hover{border-color:#48c9ff;background:#142849;color:#f2f7ff}
-.daynav button.active{border-color:#48c9ff;background:linear-gradient(135deg,#123c69,#29245d);color:#8ce8ff;box-shadow:0 0 22px #328bff24,inset 0 0 0 1px #ffffff0a}
-.daynav button.today:not(.active){border-color:#815bdb;color:#c5aaff}
-.day-summary{border-color:#263c64}
-.day-date{color:#91a7ca}
-.day-title{color:#f2f6ff}
-.lesson-count{border-color:#3d70aa;background:#11294a;color:#7ce1ff;border-radius:9px}
-.table-head{color:#8da4c9}
-.lesson{border-color:#263b61;border-radius:10px}
-.lesson:hover{background:#398bff12}
-.lesson-no{color:#63d7ff}
-.subject{color:#f1f6ff}
-.time,.room{color:#aebfda}
-.notice{border-color:#80633e66;background:#251f27;color:#ffdaa0;border-radius:11px}
-.statusline{color:#8fa4c7}
-.statusline.ok:before{background:#65e8c9;box-shadow:0 0 10px #65e8c9}
-.footer{border-color:#26395d;color:#8195b8}
-.footer-contact{
- border:1px solid #3b6099;border-radius:18px;
- background:linear-gradient(130deg,#14294a,#101b39 60%,#211943);
- box-shadow:0 18px 48px #0006,0 0 32px #367dff18;
-}
-.footer-contact strong{color:#f2f7ff}
-.footer-contact p{color:#b8c9e5}
-.footer-contact a{color:#77dcff;text-decoration-color:#477bff}
-.owner-tag{color:#74dcff!important}
-.owner-refresh{opacity:.72}
-.owner-refresh small{color:#7588ad}
-.scroll-progress{background:linear-gradient(90deg,#48d7ff,#477bff,#9a65ff)}
-::selection{background:#397cff66;color:#fff}
-@media(max-width:620px){
- .topbar{border-color:#26395d}
- .hero{padding-top:42px}
- .hero-art-frame{border-radius:19px}
- .metric{border-radius:14px}
- .schedule-panel{border-radius:16px}
- .daynav{justify-content:flex-start}
- .lesson{border-radius:8px}
-}
-@media(prefers-reduced-motion:no-preference){
- .brand-mark{animation:brand-pulse 4s ease-in-out infinite}
- @keyframes brand-pulse{0%,100%{box-shadow:0 0 20px #398bff45}50%{box-shadow:0 0 30px #398bff77,0 0 45px #8755ff33}}
-}
-
 </style>
-<link rel="stylesheet" href="./theme.css">
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -957,58 +829,61 @@ h2{letter-spacing:-.055em}
 <header class="topbar">
  <a class="brand" href="./" aria-label="Расписание 9Г - главная">
   <span class="brand-mark">9Г</span>
-  <span class="brand-name">Расписание уроков<span class="brand-sub">РАСПИСАНИЕ / 9Г</span></span>
+  <span class="brand-name">Расписание уроков<span class="brand-sub">УЧЕБНАЯ НЕДЕЛЯ / 9Г</span></span>
  </a>
- <div class="palette-switch" role="group" aria-label="Цветовая тема">
-  <button class="palette-button" type="button" data-palette="rose" aria-pressed="true"><i></i> ROSE</button>
-  <button class="palette-button" type="button" data-palette="graphite" aria-pressed="false"><i></i> GRAPHITE</button>
- </div>
 </header>
 <main>
 <section class="hero">
  <div>
-  <div class="eyebrow">SCHOOL TIMETABLE <span class="eyebrow-index">/ 9Г — 01</span></div>
-  <h1>Расписание<br><span>9Г / неделя</span></h1>
-  <p class="hero-copy">Актуальные занятия, время и кабинеты. Выберите учебный день и просмотрите расписание.</p>
+  <div class="eyebrow">РАСПИСАНИЕ / 9Г</div>
+  <h1>Учебная неделя.<br><span>План каждого дня.</span></h1>
+  <p class="hero-copy">Уроки, время занятий и кабинеты на каждый день. Данные берутся с официального сайта школы.</p>
   <div class="hero-actions">
-   <a class="btn btn-primary" href="#schedule-section">Перейти к расписанию</a>
-   <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">Репозиторий ↗</a>
+   <a class="btn btn-primary" href="#schedule-section">К расписанию</a>
+   <a class="btn" href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">О проекте</a>
   </div>
  </div>
  <div class="hero-art" aria-hidden="true">
   <div class="hero-art-frame">
-   <div class="art-top"><span>SHOYMEAN / SCHOOL TIMETABLE</span><span>КЛАСС 9Г · 2026</span></div>
+   <div class="art-top"><span class="art-lights"><i></i><i></i><i></i></span><span>НЕДЕЛЯ / КЛАСС 9Г</span><span>01-05</span></div>
    <div class="art-content">
-    <div class="art-label">РАСПИСАНИЕ УРОКОВ / WEEKLY EDITION</div>
-    <div class="art-title"><span class="art-nine">9Г</span><span class="art-title-side">УЧЕБНАЯ<br>НЕДЕЛЯ</span></div>
-    <div class="art-bottom"><span>ПРЕДМЕТЫ / ВРЕМЯ / КАБИНЕТЫ</span><span class="art-status">LIVE DATA</span></div>
+    <div class="art-label">ПЛАН УЧЕБНОЙ НЕДЕЛИ</div>
+    <div class="art-title">Время для <span>учёбы.</span></div>
+    <div class="art-week">
+     <div class="art-day active"><b>ПН</b><strong>01</strong></div>
+     <div class="art-day"><b>ВТ</b><strong>02</strong></div>
+     <div class="art-day"><b>СР</b><strong>03</strong></div>
+     <div class="art-day"><b>ЧТ</b><strong>04</strong></div>
+     <div class="art-day"><b>ПТ</b><strong>05</strong></div>
+    </div>
+    <div class="art-bottom"><span>КЛАСС / 9Г</span><span class="art-status">ДАННЫЕ АКТУАЛЬНЫ</span></div>
    </div>
   </div>
  </div>
 </section>
 <section class="metrics" aria-label="Информация на сегодня">
  <button class="metric metric-action metric-next" id="widget-next" type="button" aria-label="Открыть текущий и следующий урок">
-  <span class="metric-label">01 / УРОКИ</span>
+  <span class="metric-label">СЕЙЧАС</span>
   <span class="metric-row"><span class="metric-row-label">Сейчас</span><strong class="metric-row-value" id="widget-current-value">Проверяем…</strong><span class="metric-row-room" id="widget-current-room"></span></span>
   <span class="metric-row"><span class="metric-row-label">Следующий</span><strong class="metric-row-value" id="widget-next-value">Проверяем…</strong><span class="metric-row-room" id="widget-next-room"></span></span>
  </button>
  <button class="metric metric-action" id="widget-timer" type="button" aria-label="Открыть расписание и посмотреть оба таймера">
-  <span class="metric-label">02 / ТАЙМИНГ</span>
-  <span class="timer-line"><span class="timer-label">ДО СЛЕДУЮЩЕГО</span><strong class="timer-value" id="widget-timer-next">-</strong></span>
-  <span class="timer-line"><span class="timer-label">ДО КОНЦА</span><strong class="timer-value" id="widget-timer-end">-</strong></span>
+  <span class="metric-label">ТАЙМЕР УРОКА</span>
+  <span class="timer-line"><span class="timer-label">До начала следующего</span><strong class="timer-value" id="widget-timer-next">-</strong></span>
+  <span class="timer-line"><span class="timer-label">До конца урока</span><strong class="timer-value" id="widget-timer-end">-</strong></span>
  </button>
 
 
 </section>
 <section class="schedule-section" id="schedule-section">
  <div class="section-head">
-  <div><div class="section-kicker">РАСПИСАНИЕ / 01</div><h2>Учебная неделя</h2></div>
-  <p class="section-caption">Опубликованные учебные дни и занятия выбранной даты.</p>
+  <div><div class="section-kicker">УЧЕБНАЯ НЕДЕЛЯ / 01</div><h2>План занятий</h2></div>
+  <p class="section-caption">Нажмите на день недели, чтобы открыть список уроков и кабинетов.</p>
  </div>
  <div class="schedule-panel">
   <div class="panel-top">
-   <div class="panel-name"><span class="panel-mark">9Г</span> РАСПИСАНИЕ / 9Г</div>
-   <div class="panel-code">WEEK VIEW · 9Г</div>
+   <div class="panel-name"><span class="panel-mark">9Г</span> Учебный план класса</div>
+   <div class="panel-code">9Г / ДАННЫЕ НЕДЕЛИ</div>
   </div>
   <div class="calendar-bar">
    <button class="calendar-arrow" id="week-prev" type="button" aria-label="Предыдущая неделя" disabled>‹</button>
@@ -1027,9 +902,9 @@ h2{letter-spacing:-.055em}
  <div class="statusline" id="status" role="status" aria-live="polite">Проверяем актуальность данных…</div>
 </section>
 </main>
-<section class="footer-contact" aria-label="Связь и предложения">
- <strong>Обратная связь</strong>
- <p>Сообщить об ошибке: <a href="https://t.me/ozafi" target="_blank" rel="noopener noreferrer">@ozafi</a>.</p>
+<section class="footer-contact" aria-label="Обратная связь">
+ <strong>Нашли ошибку или есть предложение?</strong>
+ <p>Напишите в Telegram: <a href="https://t.me/ozafi" target="_blank" rel="noopener noreferrer">@ozafi</a>.</p>
 </section>
 <div class="owner-refresh">
  <a class="btn" href="https://github.com/shoymean/school-timetable/actions/workflows/update-schedule.yml" target="_blank" rel="noopener noreferrer" aria-label="Открыть ручное обновление расписания в GitHub Actions">Обновить расписание · владелец</a>
@@ -1038,7 +913,7 @@ h2{letter-spacing:-.055em}
 <footer class="footer">
  <span>9Г · РАСПИСАНИЕ</span>
  <div class="footer-links">
-  <a href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+  <a href="https://github.com/shoymean/school-timetable" target="_blank" rel="noopener noreferrer">РЕПОЗИТОРИЙ ↗</a>
   <a class="owner-tag" href="https://github.com/shoymean" target="_blank" rel="noopener noreferrer">@shoymean</a>
  </div>
 </footer>
@@ -1383,25 +1258,6 @@ function initMotion(){
   updateProgress();
  }
 }
-function initPaletteSwitch(){
- const root=document.documentElement;
- const buttons=[...document.querySelectorAll("[data-palette]")];
- let saved="rose";
- try{saved=localStorage.getItem("timetable-palette")||"rose"}catch{}
- const apply=value=>{
-  const palette=value==="graphite"?"graphite":"rose";
-  root.dataset.palette=palette;
-  buttons.forEach(button=>{
-   const active=button.dataset.palette===palette;
-   button.classList.toggle("is-active",active);
-   button.setAttribute("aria-pressed",String(active));
-  });
-  try{localStorage.setItem("timetable-palette",palette)}catch{}
- };
- buttons.forEach(button=>button.addEventListener("click",()=>apply(button.dataset.palette)));
- apply(saved);
-}
-initPaletteSwitch();
 initMotion();
 activateDashboardWidgets();
 updateDashboardWidgets();

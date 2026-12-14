@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#090809"/><rect x="28" y="28" width="456" height="456" fill="none" stroke="#493940" stroke-width="5"/><path d="M72 382H440" stroke="#493940" stroke-width="4"/><text x="256" y="320" text-anchor="middle" fill="#c58d9f" font-family="Arial,sans-serif" font-size="206" font-weight="700" letter-spacing="-17">9Г</text><text x="256" y="425" text-anchor="middle" fill="#8a747c" font-family="monospace" font-size="23" letter-spacing="8">TIMETABLE</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Расписание 9Г</title><desc id="desc">Иконка класса 9Г.</desc>
+<defs><linearGradient id="bg" x1="50" y1="20" x2="460" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#182230"/><stop offset=".52" stop-color="#0a0e14"/><stop offset="1" stop-color="#050609"/></linearGradient><linearGradient id="mark" x1="100" y1="100" x2="410" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#c2cfdd"/><stop offset="1" stop-color="#748ba5"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="20"/></filter></defs>
+<rect width="512" height="512" rx="112" fill="#050609"/><rect x="24" y="24" width="464" height="464" rx="94" fill="url(#bg)" stroke="#344356" stroke-width="3"/>
+<path d="M72 150H440" stroke="#9aafc5" stroke-opacity=".13" stroke-width="2"/><path d="M72 362H440" stroke="#9aafc5" stroke-opacity=".13" stroke-width="2"/>
+<circle cx="256" cy="250" r="155" fill="#9aafc5" opacity=".07" filter="url(#shadow)"/>
+<path d="M124 118H388" stroke="url(#mark)" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+<text x="256" y="306" text-anchor="middle" fill="#e7edf3" font-family="Manrope,Arial,sans-serif" font-size="170" font-weight="800" letter-spacing="-14">9Г</text>
+<rect x="124" y="384" width="94" height="7" rx="3.5" fill="#9aafc5" opacity=".65"/>
+<circle cx="388" cy="388" r="7" fill="#9aafc5"/>
+</svg>

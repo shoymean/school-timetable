@@ -1,1 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420"><rect width="1200" height="420" fill="#100d0f"/><rect x="1" y="1" width="1198" height="418" fill="none" stroke="#493940" stroke-width="2"/><path d="M56 70H1144M56 350H1144" stroke="#342b30"/><text x="70" y="120" fill="#8a747c" font-family="monospace" font-size="24" letter-spacing="8">SCHOOL TIMETABLE / CLASS 9Г</text><text x="70" y="285" fill="#c58d9f" font-family="Arial,sans-serif" font-size="190" font-weight="700" letter-spacing="-12">9Г</text><text x="1130" y="275" fill="#f2edef" font-family="Arial,sans-serif" font-size="54" text-anchor="end" letter-spacing="3">WEEKLY</text><text x="1130" y="320" fill="#8a747c" font-family="monospace" font-size="20" text-anchor="end" letter-spacing="5">LESSONS / 9G</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Рабочее место</title>
+<desc id="desc">Стол, тетрадь и настольная лампа.</desc>
+<defs>
+ <linearGradient id="wall" x1="800" y1="0" x2="800" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#151d28"/><stop offset=".48" stop-color="#0b1018"/><stop offset="1" stop-color="#05070b"/></linearGradient>
+ <radialGradient id="windowGlow" cx="0" cy="0" r="1" gradientTransform="matrix(480 300 -360 576 1130 330)" gradientUnits="userSpaceOnUse"><stop stop-color="#829bb8" stop-opacity=".32"/><stop offset=".55" stop-color="#526982" stop-opacity=".11"/><stop offset="1" stop-color="#526982" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lampGlow" cx="0" cy="0" r="1" gradientTransform="matrix(390 0 0 360 1190 640)" gradientUnits="userSpaceOnUse"><stop stop-color="#9aafc5" stop-opacity=".2"/><stop offset="1" stop-color="#9aafc5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="desk" x1="800" y1="650" x2="800" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#171d26"/><stop offset="1" stop-color="#080b10"/></linearGradient>
+ <linearGradient id="book" x1="600" y1="710" x2="1000" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#303b4a"/><stop offset="1" stop-color="#111821"/></linearGradient>
+ <linearGradient id="paper" x1="780" y1="730" x2="780" y2="990" gradientUnits="userSpaceOnUse"><stop stop-color="#aeb8c5"/><stop offset="1" stop-color="#687789"/></linearGradient>
+ <linearGradient id="lamp" x1="1200" y1="290" x2="1200" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#a8bacd"/><stop offset="1" stop-color="#35465a"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="38"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+ <pattern id="grain" width="180" height="180" patternUnits="userSpaceOnUse"><circle cx="12" cy="20" r="1" fill="#d4dfed" opacity=".12"/><circle cx="83" cy="47" r=".8" fill="#d4dfed" opacity=".1"/><circle cx="144" cy="118" r="1" fill="#d4dfed" opacity=".08"/><circle cx="52" cy="155" r=".8" fill="#d4dfed" opacity=".1"/></pattern>
+</defs>
+<rect width="1600" height="1100" fill="url(#wall)"/>
+<rect width="1600" height="1100" fill="url(#windowGlow)"/>
+<rect width="1600" height="1100" fill="url(#lampGlow)"/>
+<!-- Окно и город вдали -->
+<g opacity=".74">
+ <rect x="900" y="110" width="560" height="500" rx="9" fill="#0b121d" stroke="#506176" stroke-opacity=".55" stroke-width="5"/>
+ <rect x="918" y="128" width="524" height="464" fill="#111c2a"/>
+ <path d="M918 430L1015 360L1095 405L1195 300L1270 350L1370 265L1442 330V592H918V430Z" fill="#1b293a"/>
+ <path d="M918 478L1000 420L1080 465L1170 390L1250 430L1340 355L1442 420V592H918V478Z" fill="#111d2b"/>
+ <g fill="#8398b2" opacity=".45">
+  <path d="M970 390h9v18h-9zM1002 375h7v23h-7zM1050 431h8v15h-8zM1124 367h8v19h-8zM1202 340h8v20h-8zM1288 390h8v18h-8zM1360 330h8v22h-8z"/>
+  <path d="M954 500h8v17h-8zM1030 475h8v19h-8zM1150 492h8v17h-8zM1235 465h8v18h-8zM1325 470h8v18h-8zM1400 450h8v19h-8z"/>
+ </g>
+ <path d="M1178 128V592M918 360H1442" stroke="#6d8199" stroke-opacity=".38" stroke-width="5"/>
+</g>
+<!-- Отражение света на стене -->
+<ellipse cx="1160" cy="620" rx="350" ry="130" fill="#8198b4" opacity=".08" filter="url(#blur)"/>
+<!-- Стол -->
+<path d="M0 690C310 640 590 658 850 682C1110 706 1360 668 1600 625V1100H0V690Z" fill="url(#desk)"/>
+<path d="M0 704C420 656 770 700 1080 695C1280 692 1440 660 1600 640" stroke="#526174" stroke-opacity=".35" stroke-width="3"/>
+<!-- Настольная лампа -->
+<g>
+ <ellipse cx="1250" cy="676" rx="150" ry="28" fill="#000" opacity=".45" filter="url(#soft)"/>
+ <path d="M1224 630L1195 425L1215 420L1260 632" stroke="#667b93" stroke-width="17" stroke-linecap="round"/>
+ <path d="M1197 430L1105 315" stroke="#6d8199" stroke-width="18" stroke-linecap="round"/>
+ <path d="M1080 300Q1120 245 1190 277L1240 335Q1175 375 1110 354L1080 300Z" fill="url(#lamp)" stroke="#9aafc5" stroke-opacity=".6" stroke-width="4"/>
+ <path d="M1103 340Q1155 375 1225 337" stroke="#c3d0df" stroke-opacity=".5" stroke-width="4"/>
+ <path d="M1120 351L1190 560L1320 642" stroke="#9aafc5" stroke-opacity=".12" stroke-width="80" filter="url(#blur)"/>
+ <path d="M1184 637Q1240 605 1300 642L1325 660H1165L1184 637Z" fill="#52657c" stroke="#8297b0" stroke-opacity=".45" stroke-width="4"/>
+</g>
+<!-- Раскрытая тетрадь -->
+<g transform="rotate(-5 780 850)">
+ <path d="M410 740Q595 683 790 758Q980 688 1170 734L1130 1012Q945 973 780 1042Q595 967 370 1022L410 740Z" fill="#05070b" opacity=".55" filter="url(#soft)"/>
+ <path d="M420 728Q600 674 790 754V1015Q604 940 380 1002L420 728Z" fill="url(#paper)" stroke="#c4cfdd" stroke-opacity=".45" stroke-width="3"/>
+ <path d="M790 754Q980 678 1160 725L1125 1000Q940 955 790 1015V754Z" fill="url(#book)" stroke="#8b9caf" stroke-opacity=".35" stroke-width="3"/>
+ <path d="M790 754V1015" stroke="#111923" stroke-width="8"/>
+ <g stroke="#354457" stroke-opacity=".62" stroke-width="3">
+  <path d="M455 785Q610 748 742 798M445 825Q600 788 742 838M435 866Q590 829 742 879M425 907Q585 870 742 920M415 949Q570 912 742 961"/>
+ </g>
+ <g stroke="#9aafc5" stroke-opacity=".42" stroke-width="3">
+  <path d="M835 795Q965 747 1125 780M835 836Q965 788 1118 821M835 878Q965 830 1110 863M835 920Q960 872 1102 905M835 962Q955 914 1095 947"/>
+ </g>
+ <path d="M500 768l80-16" stroke="#d7e0eb" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+ <path d="M865 775l105-30" stroke="#b9c9da" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+</g>
+<!-- Ручка -->
+<g transform="rotate(18 1070 910)">
+ <rect x="1030" y="820" width="18" height="220" rx="9" fill="#71869e"/>
+ <rect x="1033" y="824" width="12" height="190" rx="6" fill="#c2cfdd" opacity=".55"/>
+ <path d="M1030 1038L1039 1070L1048 1038" fill="#9aafc5"/>
+ <path d="M1030 850h18" stroke="#1a2634" stroke-width="4"/>
+</g>
+<!-- Затемнение по краям -->
+<rect width="1600" height="1100" fill="url(#wall)" opacity=".18"/>
+<rect width="1600" height="1100" fill="url(#grain)" opacity=".38"/>
+<rect width="1600" height="1100" fill="none" stroke="#9aafc5" stroke-opacity=".13" stroke-width="3"/>
+</svg>
