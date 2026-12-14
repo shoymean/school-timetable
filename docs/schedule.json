@@ -1,7 +1,7 @@
 {
   "class": "9Г",
-  "updatedAt": "2026-12-14T00:39:22.980402+05:00",
-  "lastAttemptAt": "2026-12-14T00:39:22.980402+05:00",
+  "updatedAt": "2026-12-14T20:06:55.670711+05:00",
+  "lastAttemptAt": "2026-12-14T20:06:55.670711+05:00",
   "source": "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/",
   "days": [
     {
@@ -480,6 +480,56 @@
           "end": "14:30",
           "subject": "РОВ",
           "room": "302"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "weekday": "Вторник",
+      "isSchoolDay": true,
+      "warnings": [],
+      "lessons": [
+        {
+          "number": 1,
+          "start": "08:40",
+          "end": "09:20",
+          "subject": "Кл.ч.",
+          "room": "302"
+        },
+        {
+          "number": 2,
+          "start": "09:35",
+          "end": "10:15",
+          "subject": "Физ",
+          "room": "212"
+        },
+        {
+          "number": 3,
+          "start": "10:30",
+          "end": "11:10",
+          "subject": "Ф-ра",
+          "room": null
+        },
+        {
+          "number": 4,
+          "start": "11:25",
+          "end": "12:05",
+          "subject": "Общ",
+          "room": "403"
+        },
+        {
+          "number": 5,
+          "start": "12:15",
+          "end": "12:55",
+          "subject": "Геом",
+          "room": "308"
+        },
+        {
+          "number": 6,
+          "start": "13:00",
+          "end": "13:40",
+          "subject": "Геом",
+          "room": "308"
         }
       ]
     }
