@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-<defs><pattern id="p" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern></defs>
-<rect width="1200" height="630" fill="#090909"/><rect width="1200" height="630" fill="url(#p)"/>
-<rect x="72" y="72" width="1056" height="486" fill="#111" stroke="#41403a" stroke-width="2"/>
-<rect x="72" y="72" width="12" height="486" fill="#dcff34"/>
-<g fill="#f0efe9" font-family="Arial,sans-serif"><text x="135" y="170" font-size="26" letter-spacing="8">SCHOOL / 9Г</text><text x="130" y="345" font-size="116" font-weight="700" letter-spacing="-6">РАСПИСАНИЕ</text><text x="138" y="420" font-size="34" letter-spacing="5" opacity=".7">WEEK VIEW · CLASS 9Г</text></g>
-<rect x="135" y="465" width="180" height="12" fill="#dcff34"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#090809"/><rect x="36" y="36" width="1128" height="558" fill="none" stroke="#49373f" stroke-width="2"/><text x="90" y="120" fill="#8a747c" font-family="monospace" font-size="22" letter-spacing="8">SCHOOL TIMETABLE / 9Г</text><text x="90" y="350" fill="#eee7ea" font-family="Arial,sans-serif" font-size="150" font-weight="700">РАСПИСАНИЕ</text><text x="90" y="470" fill="#c58d9f" font-family="Arial,sans-serif" font-size="112" font-weight="700">НА НЕДЕЛЮ</text><path d="M90 520H1110" stroke="#49373f" stroke-width="2"/></svg>
