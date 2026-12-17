@@ -48,13 +48,7 @@ jobs:
 
       - name: Check JavaScript and run tests
         run: |
-          python - <<'PY'
-          from pathlib import Path
-          html = Path("docs/index.html").read_text(encoding="utf-8")
-          script = html.split("<script>", 1)[1].split("</script>", 1)[0]
-          Path("/tmp/frontend.js").write_text(script, encoding="utf-8")
-          PY
-          node --check /tmp/frontend.js
+          node --check docs/app.js
           node --check docs/sw.js
           node --test tests/*.test.js
 
