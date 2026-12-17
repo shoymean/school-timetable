@@ -193,6 +193,14 @@ const engines = { chromium, firefox, webkit };
       scheduleRequests++;
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(fixture) });
     });
+    await transitionPage.route("http://127.0.0.1:4173/", async route => {
+      const response = await route.fetch();
+      const html = await response.text();
+      await route.fulfill({
+        response,
+        body: html.replace("; upgrade-insecure-requests", "")
+      });
+    });
     await transitionPage.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
     await transitionPage.locator("#schedule .day-summary").waitFor({ state: "visible" });
     assert.match(await transitionPage.locator(".day-date").textContent(), /17/);
