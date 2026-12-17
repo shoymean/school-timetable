@@ -8,7 +8,8 @@ const workflow = fs.readFileSync(
   path.join(root, ".github/workflows/update-schedule.yml"),
   "utf8"
 );
-const site = fs.readFileSync(path.join(root, "docs/index.html"), "utf8");
+const site = fs.readFileSync(path.join(root, "docs/index.html"), "utf8") +
+  fs.readFileSync(path.join(root, "docs/app.js"), "utf8");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "docs/manifest.webmanifest"), "utf8"));
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 const contributing = fs.readFileSync(path.join(root, "CONTRIBUTING.md"), "utf8");
@@ -27,6 +28,7 @@ test("timetable workflow runs daily at 18:15 Yekaterinburg time and can be start
   assert.match(workflow, /group:\s*update-timetable/);
   assert.match(workflow, /cancel-in-progress:\s*false/);
   assert.match(workflow, /timeout-minutes:\s*15/);
+  assert.match(workflow, /node --check docs\/app\.js/);
   assert.match(workflow, /python backend\/validate_schedule\.py docs\/schedule\.json --max-age-days 1/);
   assert.match(workflow, /pip-audit --requirement backend\/requirements\.txt/);
   assert.match(workflow, /node --test tests\/\*\.test\.js/);
@@ -45,10 +47,11 @@ test("freshness monitor allows delayed scheduled execution", () => {
   assert.match(monitor, /13:15/);
 });
 
-test("website does not poll the schedule or refresh on visibility/network events", () => {
+test("website refreshes on resume and reconnect without polling", () => {
   assert.doesNotMatch(site, /setInterval\([^\n]*load\(/);
-  assert.doesNotMatch(site, /visibilitychange[^\n]*load\(/);
-  assert.doesNotMatch(site, /addEventListener\(["']online["'],\s*load/);
+  assert.match(site, /visibilitychange/);
+  assert.match(site, /document\.visibilityState==="visible"\)updateCurrentLesson\(\)/);
+  assert.match(site, /addEventListener\(["']online["'],\(\)=>load\(\)\)/);
   assert.match(site, /Обновить расписание · владелец/);
   assert.match(site, /class="owner-tag"[^>]*>@shoymean/);
   assert.doesNotMatch(site, /—|–/);

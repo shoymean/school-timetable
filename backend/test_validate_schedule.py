@@ -43,6 +43,12 @@ class ValidatePayloadTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "повторяющаяся дата"):
             validate_payload(payload)
 
+    def test_rejects_noncanonical_iso_date(self):
+        payload = valid_payload()
+        payload["days"][0]["date"] = "20261214"
+        with self.assertRaisesRegex(ValueError, "expected YYYY-MM-DD format"):
+            validate_payload(payload)
+
     def test_rejects_weekday_date_mismatch(self):
         payload = valid_payload()
         payload["days"][0]["weekday"] = "Вторник"
