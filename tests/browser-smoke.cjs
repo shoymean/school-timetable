@@ -128,7 +128,7 @@ const engines = { chromium, firefox, webkit };
     await transitionPage.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
     await transitionPage.locator("#schedule .day-summary").waitFor({ state: "visible" });
     assert.match(await transitionPage.locator(".day-date").textContent(), /17/);
-    await transitionPage.evaluate(() => window.setControlledTime("2026-12-17T18:58:00Z"));
+    await transitionPage.evaluate(() => window.setControlledTime("2026-12-17T19:00:00Z"));
     await transitionPage.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
     await transitionPage.waitForFunction(
       () => document.querySelector(".day-date")?.textContent.includes("18")
@@ -136,12 +136,15 @@ const engines = { chromium, firefox, webkit };
     assert.ok(scheduleRequests >= 2, "resuming after midnight must refresh the schedule");
     assert.equal(await transitionPage.locator("#week-next").isEnabled(), true,
       "the next published week remains available");
-    await transitionPage.locator("#days button").nth(0).click();
-    const manuallySelectedDate = (await transitionPage.locator(".day-date").textContent()).trim();
+    await transitionPage.locator("#days button").nth(3).click();
+    const manualRefresh = transitionPage.waitForResponse(response =>
+      response.url().includes("schedule.json")
+    );
     await transitionPage.evaluate(() => window.setControlledTime("2026-12-18T19:00:00Z"));
     await transitionPage.evaluate(() => updateCurrentLesson());
+    await manualRefresh;
     await transitionPage.waitForFunction(
-      () => document.querySelector(".day-date")?.textContent.includes("17")
+      () => document.querySelector("#status")?.textContent.includes("ОБНОВЛЕНО")
     );
     assert.match(await transitionPage.locator(".day-date").textContent(), /17/,
       "a manually selected date must remain selected after another midnight");
