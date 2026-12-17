@@ -70,11 +70,22 @@ const engines = { chromium, firefox, webkit };
           id: item.id,
           impact: item.impact,
           description: item.description,
-          nodes: item.nodes.map(node => ({
-            target: node.target,
-            html: node.html,
-            failureSummary: node.failureSummary
-          }))
+          nodes: item.nodes.map(node => {
+            const element = document.querySelector(node.target[0]);
+            const style = element && getComputedStyle(element);
+            return {
+              target: node.target,
+              html: node.html,
+              failureSummary: node.failureSummary,
+              computed: style ? {
+                color: style.color,
+                backgroundColor: style.backgroundColor,
+                opacity: style.opacity,
+                filter: style.filter,
+                backgroundImage: style.backgroundImage
+              } : null
+            };
+          })
         }));
       });
       const critical = audit.filter(item => item.impact === "critical");
