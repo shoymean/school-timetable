@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 const { chromium, firefox, webkit } = require("playwright");
 
 const engines = { chromium, firefox, webkit };
@@ -69,7 +70,13 @@ const engines = { chromium, firefox, webkit };
       await page.evaluate(async () => {
         await Promise.all(document.getAnimations().map(animation => animation.finished.catch(() => {})));
       });
-      await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+      const axeUrl = "http://127.0.0.1:4173/axe-core.min.js";
+      await page.route(axeUrl, route => route.fulfill({
+        status: 200,
+        contentType: "application/javascript; charset=utf-8",
+        body: fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8")
+      }));
+      await page.addScriptTag({ url: axeUrl });
       const audit = await page.evaluate(async () => {
         const results = await axe.run(document, {
           runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }
