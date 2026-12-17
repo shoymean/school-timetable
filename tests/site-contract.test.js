@@ -4,7 +4,13 @@ const path = require("node:path");
 const test = require("node:test");
 
 const root = path.join(__dirname, "..");
-const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const read = file => {
+  const content = fs.readFileSync(path.join(root, file), "utf8");
+  if (file === "docs/index.html") {
+    return content + "\n" + fs.readFileSync(path.join(root, "docs/app.js"), "utf8");
+  }
+  return content;
+};
 const exists = file => fs.existsSync(path.join(root, file));
 
 test("site entry point references its required app assets", () => {
@@ -23,6 +29,8 @@ test("site entry point references its required app assets", () => {
     'Number.isInteger(lesson.number)',
     'String(l.number).padStart(2,"0")',
     'http-equiv="Content-Security-Policy"',
+    'src="./app.js" defer',
+    "script-src 'self';",
     'const esc=s=>String(s??"-").replace(/[&<>"\']/g',
     '<html lang="ru">',
     '<link rel="manifest" href="./manifest.webmanifest">',
@@ -54,7 +62,9 @@ test("site entry point references its required app assets", () => {
     assert.ok(html.includes(fragment), `Missing site contract: ${fragment}`);
   }
 
+  assert.ok(!read("docs/index.html").includes("<script>"), "the page must not keep an inline script");
   for (const asset of [
+    "docs/app.js",
     "docs/manifest.webmanifest",
     "docs/sw.js",
     "docs/icon.svg",
