@@ -23,6 +23,11 @@ const engines = { chromium, firefox, webkit };
       assert.equal(response.status(), 200, "site entry point must load");
       assert.match(await page.title(), /Расписание 9Г/);
       await page.locator("#status").waitFor({ state: "visible", timeout: 15000 });
+      await page.waitForFunction(
+        () => document.querySelector("#status")?.textContent.startsWith("ОБНОВЛЕНО ·"),
+        null,
+        { timeout: 15000 }
+      );
       await page.locator("#schedule").waitFor({ state: "visible" });
       await page.locator("#days").waitFor({ state: "visible" });
 
