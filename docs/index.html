@@ -987,13 +987,18 @@ function weekStart(dateString){
 function availableWeeks(){
  return [...new Set((payload?.days||[]).filter(day=>!isWeekendDay(day)).map(day=>weekStart(day.date)).filter(Boolean))].sort();
 }
+function adjacentAvailableWeek(weeks,current,direction){
+ const index=weeks.indexOf(current),target=index+direction;
+ return index<0||target<0||target>=weeks.length?null:weeks[target];
+}
 function renderCalendar(){
  const nav=$("days"),weeks=availableWeeks();
  nav.innerHTML="";
  if(!weeks.length){$("week-label").textContent="Календарь недели";$("week-hint").textContent="Даты пока недоступны";$("week-prev").disabled=true;$("week-next").disabled=true;return}
  const selectedWeek=weekStart(payload.days[selected]?.date)||weeks[0];
- if(!displayedWeekStart)displayedWeekStart=selectedWeek;
+ if(!displayedWeekStart||!weeks.includes(displayedWeekStart))displayedWeekStart=selectedWeek;
  const start=displayedWeekStart,startDate=new Date(start+"T00:00:00Z");
+ const currentWeekIndex=weeks.indexOf(start);
  const endDate=new Date(startDate);endDate.setUTCDate(endDate.getUTCDate()+4);
  const fmt=d=>new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"}).format(d);
  $("week-label").textContent=fmt(startDate)+" - "+fmt(endDate);
@@ -1001,11 +1006,10 @@ function renderCalendar(){
  $("week-hint").textContent=daysInWeek
   ?formatCount(daysInWeek,["день с расписанием","дня с расписанием","дней с расписанием"])+" · доступны только опубликованные даты"
   :"На эту неделю расписание ещё не опубликовано";
- const firstWeek=weeks[0];
- $("week-prev").disabled=start<=firstWeek;
- $("week-next").disabled=false;
- $("week-prev").onclick=()=>{const d=new Date(start+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-7);displayedWeekStart=d.toISOString().slice(0,10);render()};
- $("week-next").onclick=()=>{const d=new Date(start+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+7);displayedWeekStart=d.toISOString().slice(0,10);render()};
+ $("week-prev").disabled=currentWeekIndex<=0;
+ $("week-next").disabled=currentWeekIndex<0||currentWeekIndex>=weeks.length-1;
+ $("week-prev").onclick=()=>{const target=adjacentAvailableWeek(weeks,start,-1);if(target){displayedWeekStart=target;render()}};
+ $("week-next").onclick=()=>{const target=adjacentAvailableWeek(weeks,start,1);if(target){displayedWeekStart=target;render()}};
  for(let i=0;i<5;i++){
   const date=new Date(startDate);date.setUTCDate(date.getUTCDate()+i);
   const iso=date.toISOString().slice(0,10),index=payload.days.findIndex(day=>day.date===iso);
@@ -1067,8 +1071,12 @@ async function load(){
   const previousSelectedDate=payload?.days?.[selected]?.date;
   payload=next;
   const today=todayEkaterinburg();
-  if(lastEkaterinburgDate!==today){userSelectedDay=false;lastEkaterinburgDate=today}
-  if(!userSelectedDay)selected=preferredDayIndex(payload.days,today);
+  const dateChanged=lastEkaterinburgDate!==today;
+  if(dateChanged)lastEkaterinburgDate=today;
+  if(!userSelectedDay){
+   selected=preferredDayIndex(payload.days,today);
+   if(dateChanged||!displayedWeekStart)displayedWeekStart=weekStart(payload.days[selected]?.date);
+  }
   else{
    const retained=payload.days.findIndex(day=>day.date===previousSelectedDate);
    if(retained>=0&&!isWeekendDay(payload.days[retained]))selected=retained;
@@ -1092,6 +1100,18 @@ async function load(){
  }finally{
   if(activeLoadController===controller)activeLoadController=null;
  }
+}
+function syncEkaterinburgDate(){
+ const today=todayEkaterinburg();
+ if(lastEkaterinburgDate===today)return false;
+ lastEkaterinburgDate=today;
+ if(!userSelectedDay&&payload?.days?.length){
+  selected=preferredDayIndex(payload.days,today);
+  displayedWeekStart=weekStart(payload.days[selected]?.date);
+  render();
+ }
+ load();
+ return true;
 }
 function timeToMinutes(value){
  const match=String(value||"").match(/^(\d{1,2}):(\d{2})$/);
@@ -1168,6 +1188,7 @@ function updateLessonTimer(day,now,state=getLessonState(day,now)){
  else nextValue.textContent="Больше нет уроков";
 }
 function updateCurrentLesson(){
+ if(syncEkaterinburgDate())return;
  const today=todayEkaterinburg(),now=ekaterinburgClock();
  const day=payload?.days?.[selected],lessons=day?.lessons||[];
  const lastEnd=Math.max(-1,...lessons.map(lesson=>timeToMinutes(lesson.end)).filter(value=>value!==null));
@@ -1178,6 +1199,7 @@ function updateCurrentLesson(){
    .sort((a,b)=>a.item.date.localeCompare(b.item.date))[0];
   if(next&&next.index!==selected){
    selected=next.index;
+   displayedWeekStart=weekStart(next.item.date);
    render();
    return;
   }
@@ -1268,6 +1290,10 @@ document.querySelectorAll('a[href="#schedule-section"]').forEach(link=>link.addE
  history.replaceState(null,"","#schedule-section");
 }));
 setInterval(updateCurrentLesson,30*1000);
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible")updateCurrentLesson();
+});
+window.addEventListener("online",()=>load());
 load();
 if("serviceWorker"in navigator){
  navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
