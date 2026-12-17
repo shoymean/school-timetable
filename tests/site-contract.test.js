@@ -32,7 +32,8 @@ test("site entry point references its required app assets", () => {
     'id="week-next"',
     'displayedWeekStart',
     'На эту неделю расписание ещё не опубликовано',
-    '$("week-next").disabled=false;',
+    '$("week-next").disabled=currentWeekIndex<0||currentWeekIndex>=weeks.length-1;',
+    'function adjacentAvailableWeek(weeks,current,direction){',
     'id="days"',
     'id="schedule"',
     'typeof l.room==="string"&&l.room.trim()?l.room.trim():"-"',
@@ -126,12 +127,30 @@ test("timetable refresh workflow runs daily and can also be started manually", (
   assert.ok(workflow.includes("git push"));
 });
 
-test("website does not fetch schedule data automatically after initial load", () => {
+test("website refreshes and synchronizes its date when resumed or reconnected", () => {
   const html = read("docs/index.html");
-  assert.ok(html.includes("load();"));
-  assert.ok(!html.includes("setInterval(()=>{if(!document.hidden)load()},5*60*1000)"));
-  assert.ok(!html.includes('document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()})'));
-  assert.ok(!html.includes('window.addEventListener("online",load)'));
+  assert.ok(html.includes("setInterval(updateCurrentLesson,30*1000);"));
+  assert.ok(html.includes('document.addEventListener("visibilitychange",()=>{'));
+  assert.ok(html.includes('if(document.visibilityState==="visible")updateCurrentLesson();'));
+  assert.ok(html.includes('window.addEventListener("online",()=>load());'));
+});
+
+test("week navigation stops at weeks with published schedule", () => {
+  const html = read("docs/index.html");
+  assert.ok(html.includes('const currentWeekIndex=weeks.indexOf(start);'));
+  assert.ok(html.includes('$("week-prev").disabled=currentWeekIndex<=0;'));
+  assert.ok(html.includes('$("week-next").disabled=currentWeekIndex<0||currentWeekIndex>=weeks.length-1;'));
+  const start = html.indexOf("function adjacentAvailableWeek(weeks,current,direction){");
+  const end = html.indexOf("\nfunction renderCalendar", start);
+  const adjacentAvailableWeek = require("node:vm").runInNewContext(
+    html.slice(start, end) + "\nadjacentAvailableWeek"
+  );
+  const weeks = ["2026-12-14", "2026-12-21", "2027-01-04"];
+  assert.equal(adjacentAvailableWeek(weeks, weeks[0], -1), null);
+  assert.equal(adjacentAvailableWeek(weeks, weeks[0], 1), weeks[1]);
+  assert.equal(adjacentAvailableWeek(weeks, weeks[1], -1), weeks[0]);
+  assert.equal(adjacentAvailableWeek(weeks, weeks[2], 1), null);
+  assert.equal(adjacentAvailableWeek(weeks, "2026-12-28", 1), null);
 });
 
 test("date selection advances after the last lesson only when the user has not chosen a date", () => {
@@ -139,7 +158,14 @@ test("date selection advances after the last lesson only when the user has not c
   assert.ok(html.includes('if(!userSelectedDay&&day?.date===today&&schoolDayIsOver){'));
   assert.ok(html.includes('entry.item.date>today'));
   assert.ok(html.includes('selected=next.index;'));
-  assert.ok(html.includes('if(!userSelectedDay)selected=preferredDayIndex(payload.days,today);'));
+  assert.ok(html.includes('if(dateChanged||!displayedWeekStart)displayedWeekStart=weekStart(payload.days[selected]?.date);'));
+  assert.ok(html.includes('function syncEkaterinburgDate(){'));
+  assert.ok(html.includes('if(lastEkaterinburgDate===today)return false;'));
+  assert.ok(html.includes('if(dateChanged)lastEkaterinburgDate=today;'));
+  assert.ok(html.includes('if(!userSelectedDay&&payload?.days?.length){'));
+  assert.ok(html.includes('document.addEventListener("visibilitychange"'));
+  assert.ok(html.includes('window.addEventListener("online",()=>load());'));
+  assert.ok(html.includes('displayedWeekStart=weekStart(next.item.date);'));
   assert.ok(html.includes('const retained=payload.days.findIndex(day=>day.date===previousSelectedDate);'));
   assert.ok(html.includes('if(retained>=0&&!isWeekendDay(payload.days[retained]))selected=retained;'));
   assert.ok(html.includes('setInterval(updateCurrentLesson,30*1000);'));
