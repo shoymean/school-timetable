@@ -9,6 +9,10 @@ test("the offline asset cache excludes the README-only preview image", () => {
   assert.equal(swSource.includes("./preview.svg"), false);
 });
 
+test("each app release uses a separate shell cache version", () => {
+  assert.match(swSource, /const CACHE = "timetable-9g-v39";/);
+});
+
 function createWorker(fetchImpl) {
   const listeners = new Map();
   const stores = new Map();
@@ -25,6 +29,15 @@ function createWorker(fetchImpl) {
         },
         async put(key, response) {
           store.set(keyOf(key), response.clone());
+        },
+        async addAll(keys) {
+          const pending = [];
+          for (const key of keys) {
+            const response = await fetchImpl(key);
+            if (!response.ok) throw new Error(`Cache prefetch failed: ${key}`);
+            pending.push([key, response.clone()]);
+          }
+          for (const [key, response] of pending) store.set(keyOf(key), response);
         },
         async delete(key) {
           return store.delete(keyOf(key));
@@ -45,11 +58,12 @@ function createWorker(fetchImpl) {
       return stores.delete(name);
     }
   };
+  let skipWaitingCalls = 0, claimCalls = 0;
   const self = {
     location: {origin: "https://example.test"},
     registration: {scope: "https://example.test/"},
-    clients: {claim: async () => {}},
-    skipWaiting: async () => {},
+    clients: {claim: async () => { claimCalls++; }},
+    skipWaiting: async () => { skipWaitingCalls++; },
     addEventListener(name, callback) { listeners.set(name, callback); }
   };
   vm.runInNewContext(swSource, {
@@ -58,6 +72,22 @@ function createWorker(fetchImpl) {
   }, {filename: "sw.js"});
   return {
     advance(ms) { now += ms; },
+    cacheNames() { return [...stores.keys()]; },
+    async seed(name, key, response) {
+      if (!stores.has(name)) stores.set(name, new Map());
+      stores.get(name).set(key, response.clone());
+    },
+    async cached(name, key) {
+      const response = stores.get(name)?.get(key);
+      return response ? response.clone() : undefined;
+    },
+    async lifecycle(name) {
+      let completion;
+      listeners.get(name)({waitUntil(value) { completion = value; }});
+      await completion;
+    },
+    get skipWaitingCalls() { return skipWaitingCalls; },
+    get claimCalls() { return claimCalls; },
     async request(path = "/schedule.json?v=1") {
       let responsePromise;
       listeners.get("fetch")({
@@ -77,6 +107,36 @@ function goodSchedule(updatedAt = new Date().toISOString()) {
     }]
   };
 }
+
+test("failed shell prefetch leaves the previous app cache intact", async () => {
+  const worker = createWorker(async url => url === "./icon.svg"
+    ? new Response("missing", {status: 404})
+    : new Response("asset", {status: 200}));
+  await worker.seed("timetable-9g-v38", "./index.html", new Response("previous shell"));
+  await assert.rejects(worker.lifecycle("install"), /Cache prefetch failed/);
+  const oldShell = await worker.cached("timetable-9g-v38", "./index.html");
+  assert.equal(await oldShell.text(), "previous shell");
+  assert.equal(worker.skipWaitingCalls, 0);
+});
+
+test("successful shell install activates the new cache and preserves last-good data", async () => {
+  const worker = createWorker(async () => new Response("asset", {status: 200}));
+  const lastGoodKey = "https://example.test/schedule.json";
+  const lastGood = new Response(JSON.stringify(goodSchedule()));
+  await worker.seed("timetable-9g-last-good-v1", lastGoodKey, lastGood);
+  await worker.seed("timetable-9g-v38", "./index.html", new Response("previous shell"));
+  await worker.lifecycle("install");
+  assert.equal(worker.skipWaitingCalls, 1);
+  await worker.seed("timetable-9g-v38", "./index.html", new Response("previous shell"));
+  await worker.lifecycle("activate");
+  const names = worker.cacheNames();
+  assert.ok(names.includes("timetable-9g-v39"));
+  assert.ok(names.includes("timetable-9g-last-good-v1"));
+  assert.equal(names.includes("timetable-9g-v38"), false);
+  assert.equal(worker.claimCalls, 1);
+  const saved = await worker.cached("timetable-9g-last-good-v1", lastGoodKey);
+  assert.equal((await saved.json()).status, "ok");
+});
 
 test("successful response becomes the last-known-good copy", async () => {
   const worker = createWorker(async () => new Response(JSON.stringify(goodSchedule()), {status: 200}));
