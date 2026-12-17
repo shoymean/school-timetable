@@ -169,8 +169,16 @@ const engines = { chromium, firefox, webkit };
       () => document.querySelector(".day-date")?.textContent.includes("18")
     );
     assert.ok(scheduleRequests >= 2, "resuming after midnight must refresh the schedule");
-    assert.equal(await transitionPage.locator("#week-next").isEnabled(), true,
+    const transitionNext = transitionPage.locator("#week-next");
+    const transitionPrevious = transitionPage.locator("#week-prev");
+    assert.equal(await transitionNext.isEnabled(), true,
       "the next published week remains available");
+    await transitionNext.click();
+    assert.equal(await transitionNext.isEnabled(), false,
+      "future weeks without published dates must be disabled");
+    await transitionPrevious.click();
+    assert.equal(await transitionNext.isEnabled(), true,
+      "returning to the previous published week restores forward navigation");
     await transitionPage.locator("#days button").nth(3).click();
     const manualRefresh = transitionPage.waitForResponse(response =>
       response.url().includes("schedule.json")
