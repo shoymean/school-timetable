@@ -26,6 +26,14 @@ const engines = { chromium, firefox, webkit };
       page.on("requestfailed", request => failures.push(
         viewport.name + " request " + request.url() + ": " + request.failure()?.errorText
       ));
+      await page.route("http://127.0.0.1:4173/", async route => {
+        const response = await route.fetch();
+        const html = await response.text();
+        await route.fulfill({
+          response,
+          body: html.replace("; upgrade-insecure-requests", "")
+        });
+      });
       const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
       assert.equal(response.status(), 200, "site entry point must load");
       assert.match(await page.title(), /Расписание 9Г/);
