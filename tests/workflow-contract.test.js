@@ -45,10 +45,11 @@ test("freshness monitor allows delayed scheduled execution", () => {
   assert.match(monitor, /13:15/);
 });
 
-test("website does not poll the schedule or refresh on visibility/network events", () => {
+test("website refreshes on resume and reconnect without polling", () => {
   assert.doesNotMatch(site, /setInterval\([^\n]*load\(/);
-  assert.doesNotMatch(site, /visibilitychange[^\n]*load\(/);
-  assert.doesNotMatch(site, /addEventListener\(["']online["'],\s*load/);
+  assert.match(site, /visibilitychange/);
+  assert.match(site, /document\.visibilityState==="visible"\)updateCurrentLesson\(\)/);
+  assert.match(site, /addEventListener\(["']online["'],\(\)=>load\(\)\)/);
   assert.match(site, /Обновить расписание · владелец/);
   assert.match(site, /class="owner-tag"[^>]*>@shoymean/);
   assert.doesNotMatch(site, /—|–/);
