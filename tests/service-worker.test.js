@@ -10,7 +10,7 @@ test("the offline asset cache excludes the README-only preview image", () => {
 });
 
 test("each app release uses a separate shell cache version", () => {
-  assert.match(swSource, /const CACHE = "timetable-9g-v39";/);
+  assert.match(swSource, /const CACHE = "timetable-9g-v40";/);
 });
 
 function createWorker(fetchImpl) {
@@ -130,7 +130,7 @@ test("successful shell install activates the new cache and preserves last-good d
   await worker.seed("timetable-9g-v38", "./index.html", new Response("previous shell"));
   await worker.lifecycle("activate");
   const names = worker.cacheNames();
-  assert.ok(names.includes("timetable-9g-v39"));
+  assert.ok(names.includes("timetable-9g-v40"));
   assert.ok(names.includes("timetable-9g-last-good-v1"));
   assert.equal(names.includes("timetable-9g-v38"), false);
   assert.equal(worker.claimCalls, 1);
