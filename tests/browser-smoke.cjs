@@ -88,8 +88,9 @@ const engines = { chromium, firefox, webkit };
           })
         }));
       });
-      const critical = audit.filter(item => item.impact === "critical");
-      assert.deepEqual(critical, [], `Critical accessibility violations: ${JSON.stringify(critical)}`);
+      const blocking = audit.filter(item => ["critical", "serious"].includes(item.impact));
+      assert.deepEqual(blocking, [],
+        `Serious or critical accessibility violations: ${JSON.stringify(blocking)}`);
 
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
