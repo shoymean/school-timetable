@@ -25,7 +25,10 @@ const engines = { chromium, firefox, webkit };
       assert.match(await page.title(), /Расписание 9Г/);
       await page.locator("#status").waitFor({ state: "visible", timeout: 15000 });
       await page.waitForFunction(
-        () => document.querySelector("#status")?.textContent.startsWith("ОБНОВЛЕНО ·"),
+        () => {
+          const hint = document.querySelector("#week-hint")?.textContent.trim();
+          return hint && hint !== "Загружаем доступные даты…";
+        },
         null,
         { timeout: 15000 }
       );
