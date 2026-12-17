@@ -56,9 +56,11 @@ def validate_payload(payload, now=None, max_age_days=None):
         if not isinstance(day, dict):
             raise ValueError(f"{prefix}: ожидался объект.")
         raw_date = day.get("date")
+        if not isinstance(raw_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_date):
+            raise ValueError(f"{prefix}.date: ожидался формат YYYY-MM-DD.")
         try:
             parsed_date = date.fromisoformat(raw_date)
-        except (TypeError, ValueError) as exc:
+        except ValueError as exc:
             raise ValueError(f"{prefix}.date: некорректная дата.") from exc
         if raw_date in seen_dates:
             raise ValueError(f"Обнаружена повторяющаяся дата: {raw_date}.")
