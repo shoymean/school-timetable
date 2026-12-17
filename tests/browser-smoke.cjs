@@ -19,19 +19,35 @@ const engines = { chromium, firefox, webkit };
         serviceWorkers: "block"
       });
       const page = await context.newPage();
-      page.on("pageerror", error => failures.push(`${viewport.name}: ${error.message}`));
+      page.on("pageerror", error => failures.push(viewport.name + ": " + error.message));
+      page.on("console", message => {
+        if (message.type() === "error") failures.push(viewport.name + " console: " + message.text());
+      });
+      page.on("requestfailed", request => failures.push(
+        viewport.name + " request " + request.url() + ": " + request.failure()?.errorText
+      ));
       const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
       assert.equal(response.status(), 200, "site entry point must load");
       assert.match(await page.title(), /Расписание 9Г/);
       await page.locator("#status").waitFor({ state: "visible", timeout: 15000 });
-      await page.waitForFunction(
-        () => {
-          const hint = document.querySelector("#week-hint")?.textContent.trim();
-          return hint && hint !== "Загружаем доступные даты…";
-        },
-        null,
-        { timeout: 15000 }
-      );
+      try {
+        await page.waitForFunction(
+          () => {
+            const hint = document.querySelector("#week-hint")?.textContent.trim();
+            return hint && hint !== "Загружаем доступные даты…";
+          },
+          null,
+          { timeout: 15000 }
+        );
+      } catch (error) {
+        const state = await page.evaluate(() => ({
+          status: document.querySelector("#status")?.textContent,
+          weekHint: document.querySelector("#week-hint")?.textContent,
+          scripts: Array.from(document.scripts, script => ({ src: script.src, ready: script.readyState }))
+        }));
+        throw new Error("Timed out waiting for timetable render: " + JSON.stringify(state) +
+          "; browser errors: " + failures.join(" | ") + "; " + error.message);
+      }
       await page.locator("#schedule").waitFor({ state: "visible" });
       await page.locator("#days").waitFor({ state: "visible" });
 
