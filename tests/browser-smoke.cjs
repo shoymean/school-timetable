@@ -70,7 +70,11 @@ const engines = { chromium, firefox, webkit };
           id: item.id,
           impact: item.impact,
           description: item.description,
-          nodes: item.nodes.length
+          nodes: item.nodes.map(node => ({
+            target: node.target,
+            html: node.html,
+            failureSummary: node.failureSummary
+          }))
         }));
       });
       const critical = audit.filter(item => item.impact === "critical");
