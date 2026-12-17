@@ -73,6 +73,19 @@ const engines = { chromium, firefox, webkit };
           nodes: item.nodes.map(node => {
             const element = document.querySelector(node.target[0]);
             const style = element && getComputedStyle(element);
+            const ancestors = [];
+            for (let parent = element?.parentElement; parent; parent = parent.parentElement) {
+              const parentStyle = getComputedStyle(parent);
+              ancestors.push({
+                tag: parent.tagName,
+                className: parent.className,
+                color: parentStyle.color,
+                backgroundColor: parentStyle.backgroundColor,
+                opacity: parentStyle.opacity,
+                filter: parentStyle.filter,
+                mixBlendMode: parentStyle.mixBlendMode
+              });
+            }
             return {
               target: node.target,
               html: node.html,
@@ -82,7 +95,10 @@ const engines = { chromium, firefox, webkit };
                 backgroundColor: style.backgroundColor,
                 opacity: style.opacity,
                 filter: style.filter,
-                backgroundImage: style.backgroundImage
+                backgroundImage: style.backgroundImage,
+                before: getComputedStyle(element, "::before").backgroundColor,
+                after: getComputedStyle(element, "::after").backgroundColor,
+                ancestors
               } : null
             };
           })
