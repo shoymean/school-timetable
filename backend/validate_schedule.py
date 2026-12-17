@@ -57,7 +57,7 @@ def validate_payload(payload, now=None, max_age_days=None):
             raise ValueError(f"{prefix}: ожидался объект.")
         raw_date = day.get("date")
         if not isinstance(raw_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_date):
-            raise ValueError(f"{prefix}.date: ожидался формат YYYY-MM-DD.")
+            raise ValueError(f"{prefix}.date: expected YYYY-MM-DD format.")
         try:
             parsed_date = date.fromisoformat(raw_date)
         except ValueError as exc:
