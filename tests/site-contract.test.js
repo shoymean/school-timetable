@@ -39,7 +39,7 @@ test("site entry point references its required app assets", () => {
     'typeof l.room==="string"&&l.room.trim()?l.room.trim():"-"',
     'id="status"',
     'function preferredDayIndex(days,today){',
-    'if(lastEkaterinburgDate!==today){userSelectedDay=false;lastEkaterinburgDate=today}',
+    'function syncEkaterinburgDate(){',
     'if(index>=0)b.onclick=()=>selectDay(index);',
     '<span class="room-label">Кабинет</span>',
     '<span>КАБИНЕТ</span>',
