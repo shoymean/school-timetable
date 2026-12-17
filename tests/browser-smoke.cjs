@@ -61,6 +61,9 @@ const engines = { chromium, firefox, webkit };
       assert.equal((await weekLabel.textContent()).trim(), initialWeek,
         "week navigation must return to the original week when available");
 
+      await page.evaluate(async () => {
+        await Promise.all(document.getAnimations().map(animation => animation.finished.catch(() => {})));
+      });
       await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
       const audit = await page.evaluate(async () => {
         const results = await axe.run(document, {
