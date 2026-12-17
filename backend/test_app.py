@@ -217,5 +217,19 @@ class FallbackStateTests(unittest.TestCase):
             self.assertEqual(writer.call_count, 1)
 
 
+class AtomicWriteTests(unittest.TestCase):
+    def test_replace_failure_preserves_previous_json_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "schedule.json"
+            previous = '{"status":"ok","days":[]}'
+            output.write_text(previous, encoding="utf-8")
+            with mock.patch.object(app, "OUT", output), mock.patch.object(
+                Path, "replace", side_effect=OSError("disk full")
+            ):
+                with self.assertRaisesRegex(OSError, "disk full"):
+                    app.write_json({"status": "ok", "days": [{"date": "2026-12-01"}]})
+            self.assertEqual(output.read_text(encoding="utf-8"), previous)
+
+
 if __name__ == "__main__":
     unittest.main()
