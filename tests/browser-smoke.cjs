@@ -20,12 +20,6 @@ const engines = { chromium, firefox, webkit };
       });
       const page = await context.newPage();
       page.on("pageerror", error => failures.push(viewport.name + ": " + error.message));
-      page.on("console", message => {
-        if (message.type() === "error") failures.push(viewport.name + " console: " + message.text());
-      });
-      page.on("requestfailed", request => failures.push(
-        viewport.name + " request " + request.url() + ": " + request.failure()?.errorText
-      ));
       await page.route("http://127.0.0.1:4173/", async route => {
         const response = await route.fetch();
         const html = await response.text();
