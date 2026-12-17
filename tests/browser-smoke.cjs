@@ -91,6 +91,62 @@ const engines = { chromium, firefox, webkit };
       }));
       await context.close();
     }
+    const transitionContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      serviceWorkers: "block"
+    });
+    const transitionPage = await transitionContext.newPage();
+    transitionPage.on("pageerror", error => failures.push(`rollover: ${error.message}`));
+    await transitionPage.addInitScript(() => {
+      const NativeDate = Date;
+      let currentTime = NativeDate.parse("2026-12-17T06:00:00Z");
+      class ControlledDate extends NativeDate {
+        constructor(...args) { super(...(args.length ? args : [currentTime])); }
+        static now() { return currentTime; }
+        static parse(value) { return NativeDate.parse(value); }
+        static UTC(...args) { return NativeDate.UTC(...args); }
+      }
+      window.Date = ControlledDate;
+      window.setControlledTime = value => { currentTime = NativeDate.parse(value); };
+    });
+    const fixture = {
+      class: "9Г",
+      status: "ok",
+      updatedAt: "2026-12-17T06:00:00Z",
+      days: ["2026-12-17", "2026-12-18", "2026-12-21"].map((date, index) => ({
+        date,
+        weekday: ["Четверг", "Пятница", "Понедельник"][index],
+        isSchoolDay: true,
+        lessons: [{ number: 1, subject: "Проверка", start: "08:00", end: "23:59", room: "101" }]
+      }))
+    };
+    let scheduleRequests = 0;
+    await transitionPage.route("**/schedule.json*", async route => {
+      scheduleRequests++;
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(fixture) });
+    });
+    await transitionPage.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+    await transitionPage.locator("#schedule .day-summary").waitFor({ state: "visible" });
+    assert.match(await transitionPage.locator(".day-date").textContent(), /17/);
+    await transitionPage.evaluate(() => window.setControlledTime("2026-12-17T18:58:00Z"));
+    await transitionPage.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    await transitionPage.waitForFunction(
+      () => document.querySelector(".day-date")?.textContent.includes("18")
+    );
+    assert.ok(scheduleRequests >= 2, "resuming after midnight must refresh the schedule");
+    assert.equal(await transitionPage.locator("#week-next").isEnabled(), true,
+      "the next published week remains available");
+    await transitionPage.locator("#days button").nth(0).click();
+    const manuallySelectedDate = (await transitionPage.locator(".day-date").textContent()).trim();
+    await transitionPage.evaluate(() => window.setControlledTime("2026-12-18T19:00:00Z"));
+    await transitionPage.evaluate(() => updateCurrentLesson());
+    await transitionPage.waitForFunction(
+      () => document.querySelector(".day-date")?.textContent.includes("17")
+    );
+    assert.match(await transitionPage.locator(".day-date").textContent(), /17/,
+      "a manually selected date must remain selected after another midnight");
+    await transitionContext.close();
+
     assert.deepEqual(failures, [], "browser runtime must not emit uncaught page errors");
   } finally {
     await browser.close();
