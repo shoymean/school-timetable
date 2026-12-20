@@ -2,8 +2,51 @@ const API="./schedule.json";
 let payload=null,selected=0,weekIndex=0,displayedWeekStart=null,loadSequence=0,activeLoadController=null,userSelectedDay=false,lastEkaterinburgDate=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SUBJECTS={"стат":"Вероятность и Статистика","рмг":"Россия: мои горизонты","рус":"Русский язык","лит":"Литература","алг":"Алгебра","геом":"Геометрия","мат":"Математика","матем":"Математика","физ":"Физика","общ":"Обществознание","биол":"Биология","ист":"История","геог":"География","иняз":"Иностранный язык","инф":"Информатика","изо":"Изобразительное искусство","муз":"Музыка","труд":"Труд (технология)","ф-ра":"Физкультура","клч":"Классный час","обзр":"Основы безопасности и защиты Родины"};
-const fullName=s=>String(s??"").split(/\s*\/\s*/).map(x=>SUBJECTS[x.toLowerCase().replace(/[\s.]/g,"")]||x).join(" / ");
+const SUBJECTS={
+ "стат":"Статистика","верстат":"Вероятность и статистика","вероятностьистатистика":"Вероятность и статистика",
+ "рмг":"Россия — мои горизонты","россиямоигоризонты":"Россия — мои горизонты",
+ "ров":"Разговоры о важном","разговорыоважном":"Разговоры о важном",
+ "рус":"Русский язык","русяз":"Русский язык","русский":"Русский язык","русскийязык":"Русский язык",
+ "лит":"Литература","литература":"Литература","литчтение":"Литературное чтение",
+ "алг":"Алгебра","алгебра":"Алгебра","геом":"Геометрия","геометрия":"Геометрия",
+ "мат":"Математика","матем":"Математика","математика":"Математика",
+ "физ":"Физика","физика":"Физика","хим":"Химия","химия":"Химия",
+ "общ":"Обществознание","обществознание":"Обществознание",
+ "биол":"Биология","биология":"Биология","ист":"История","история":"История",
+ "геог":"География","география":"География",
+ "иняз":"Иностранный язык","иностр":"Иностранный язык","иностранныйязык":"Иностранный язык",
+ "англ":"Английский язык","английскийязык":"Английский язык",
+ "инф":"Информатика","информатика":"Информатика",
+ "изо":"Изобразительное искусство","ии":"Изобразительное искусство","изобразительноеискусство":"Изобразительное искусство",
+ "муз":"Музыка","музыка":"Музыка",
+ "труд":"Труд (технология)","технология":"Труд (технология)","трудтехнология":"Труд (технология)","техн":"Труд (технология)",
+ "фра":"Физическая культура","физра":"Физическая культура","физк":"Физическая культура","физкультура":"Физическая культура","физическаякультура":"Физическая культура",
+ "клч":"Классный час","классныйчас":"Классный час",
+ "обзр":"Основы безопасности и защиты Родины","основыбезопасностиизащиты родины":"Основы безопасности и защиты Родины",
+ "обж":"Основы безопасности жизнедеятельности","основыбезопасностижизнедеятельности":"Основы безопасности жизнедеятельности",
+ "орксе":"Основы религиозных культур и светской этики",
+ "однкнр":"Основы духовно-нравственной культуры народов России",
+ "окрмир":"Окружающий мир","окружающиймир":"Окружающий мир",
+ "роднойязык":"Родной язык","роднаялитература":"Родная литература",
+ "индивидуальныйпроект":"Индивидуальный проект","проект":"Индивидуальный проект",
+ "черч":"Черчение","черчение":"Черчение","экология":"Экология",
+ "историяродногокрая":"История и культура родного края",
+ "профильныйтруд":"Профильный труд","основысоцжизни":"Основы социальной жизни"
+};
+const normalizeSubjectKey=value=>String(value??"").toLocaleLowerCase("ru-RU").replace(/ё/g,"е").replace(/[^a-zа-я0-9]/gi,"");
+const LEGACY_GENDER_NOTE_RE=/\s*\((мальч(?:ики)?|дев(?:очки)?)\.?\)\s*$/i;
+const fullName=s=>String(s??"").split(/\s*\/\s*/).map(part=>{
+ const clean=part.replace(LEGACY_GENDER_NOTE_RE,"").trim();
+ return SUBJECTS[normalizeSubjectKey(clean)]||clean;
+}).join(" / ");
+const lessonNotes=lesson=>{
+ const explicit=Array.isArray(lesson?.notes)?lesson.notes.filter(note=>typeof note==="string"&&note.trim()):[];
+ const legacy=String(lesson?.subject??"").split(/\s*\/\s*/).map(part=>{
+  const match=part.match(LEGACY_GENDER_NOTE_RE);
+  return match?(match[1].toLowerCase().startsWith("м")?"Для мальчиков":"Для девочек"):null;
+ }).filter(Boolean);
+ return [...new Set([...explicit,...legacy])];
+};
 const rules=new Intl.PluralRules("ru");
 const plural=(n,[one,few,many])=>({one,few,many}[rules.select(n)]||many);
 const formatCount=(n,forms)=>`${n} ${plural(n,forms)}`;
@@ -40,6 +83,7 @@ function validPayload(data){
   if(day.date!==null&&day.date!==undefined&&!/^\d{4}-\d{2}-\d{2}$/.test(day.date))return false;
   return day.lessons.every(lesson=>lesson&&Number.isInteger(lesson.number)&&lesson.number>=0&&
    typeof lesson.subject==="string"&&lesson.subject.trim().length>0&&
+   (lesson.notes===undefined||(Array.isArray(lesson.notes)&&lesson.notes.every(note=>typeof note==="string"&&note.trim().length>0)))&&
    ["start","end"].every(key=>lesson[key]===null||lesson[key]===undefined||/^\d{2}:\d{2}$/.test(lesson[key]))&&
    (lesson.room===null||lesson.room===undefined||typeof lesson.room==="string"));
  });
@@ -126,7 +170,9 @@ function render(){
  if(lessons.length){
   html+='<div class="table-head"><span>УРОК</span><span>ДИСЦИПЛИНА</span><span>НАЧАЛО / КОНЕЦ</span><span>КАБИНЕТ</span></div><div class="lesson-list">'+lessons.map((l,i)=>{
    const time=isWeekend?"":(l.start&&l.end?esc(l.start)+" - "+esc(l.end):"Время не указано");
-   return '<article class="lesson" data-lesson-index="'+i+'" data-start="'+esc(l.start||"")+'" data-end="'+esc(l.end||"")+'"><span class="lesson-no">'+esc(String(l.number).padStart(2,"0"))+'</span><span class="subject-wrap"><span class="subject">'+esc(fullName(l.subject))+'</span></span><span class="time">'+(time||"-")+'</span><span class="room"><span class="room-label">Кабинет</span><span class="room-value">'+esc(typeof l.room==="string"&&l.room.trim()?l.room.trim():"-")+'</span></span></article>';
+   const notes=lessonNotes(l);
+   const noteMarkup=notes.length?'<span class="subject-note">'+notes.map(esc).join(" · ")+'</span>':"";
+   return '<article class="lesson" data-lesson-index="'+i+'" data-start="'+esc(l.start||"")+'" data-end="'+esc(l.end||"")+'"><span class="lesson-no">'+esc(String(l.number).padStart(2,"0"))+'</span><span class="subject-wrap"><span class="subject">'+esc(fullName(l.subject))+'</span>'+noteMarkup+'</span><span class="time">'+(time||"-")+'</span><span class="room"><span class="room-label">Кабинет</span><span class="room-value">'+esc(typeof l.room==="string"&&l.room.trim()?l.room.trim():"-")+'</span></span></article>';
   }).join("")+'</div>';
  }else html+='<div class="empty">На выбранный день занятий нет.</div>';
  box.innerHTML=html;
