@@ -79,6 +79,20 @@ class ValidatePayloadTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "предмет не указан"):
             validate_payload(payload)
 
+    def test_accepts_lesson_notes(self):
+        payload = valid_payload()
+        payload["days"][0]["lessons"][0]["notes"] = ["Для мальчиков"]
+        result = validate_payload(
+            payload, now=datetime(2026, 12, 14, tzinfo=timezone.utc)
+        )
+        self.assertEqual(result["lessons"], 2)
+
+    def test_rejects_invalid_lesson_notes(self):
+        payload = valid_payload()
+        payload["days"][0]["lessons"][0]["notes"] = [" ", 3]
+        with self.assertRaisesRegex(ValueError, r"\.notes"):
+            validate_payload(payload)
+
     def test_rejects_empty_school_day(self):
         payload = valid_payload()
         payload["days"][0]["lessons"] = []
