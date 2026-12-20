@@ -91,6 +91,10 @@ def validate_payload(payload, now=None, max_age_days=None):
             seen_numbers.add(number)
             if not isinstance(lesson.get("subject"), str) or not lesson["subject"].strip():
                 raise ValueError(f"{lesson_prefix}.subject: предмет не указан.")
+            notes = lesson.get("notes", [])
+            if (not isinstance(notes, list) or
+                    any(not isinstance(note, str) or not note.strip() for note in notes)):
+                raise ValueError(f"{lesson_prefix}.notes: ожидался список непустых строк.")
             start, end = lesson.get("start"), lesson.get("end")
             if (start is None) != (end is None):
                 raise ValueError(f"{lesson_prefix}: начало и конец должны быть указаны вместе.")
