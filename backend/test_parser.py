@@ -82,7 +82,8 @@ class ParseScheduleTests(unittest.TestCase):
         lessons = parse([FakePage(words)])[0]["lessons"]
         self.assertEqual(len(lessons), 1)
         self.assertEqual(lessons[0]["number"], 3)
-        self.assertEqual(lessons[0]["subject"], "Физра (мальч.)")
+        self.assertEqual(lessons[0]["subject"], "Физра")
+        self.assertEqual(lessons[0]["notes"], ["Для мальчиков"])
 
     def test_girls_annotation_is_attached_to_the_subject(self):
         words = HEADER + NUMBERS + [
@@ -90,7 +91,19 @@ class ParseScheduleTests(unittest.TestCase):
             w(253.3, 610.0, "дев"),
         ]
         lessons = parse([FakePage(words)])[0]["lessons"]
-        self.assertEqual(lessons[0]["subject"], "Физра (дев.)")
+        self.assertEqual(lessons[0]["subject"], "Физра")
+        self.assertEqual(lessons[0]["notes"], ["Для девочек"])
+
+    def test_short_gender_labels_are_stored_as_lesson_notes(self):
+        for label, expected in (("м", "Для мальчиков"), ("д", "Для девочек")):
+            with self.subTest(label=label):
+                words = HEADER + NUMBERS + [
+                    w(253.3, 600.7, "Труд"),
+                    w(253.3, 610.0, label),
+                ]
+                lesson = parse([FakePage(words)])[0]["lessons"][0]
+                self.assertEqual(lesson["subject"], "Труд")
+                self.assertEqual(lesson["notes"], [expected])
 
     def test_stray_text_far_from_any_number_fails(self):
         words = HEADER + NUMBERS + [w(253.3, 576.7, "Ф-ра"), w(253.3, 800.0, "примечание")]
