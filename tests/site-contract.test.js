@@ -94,6 +94,8 @@ test("subject abbreviations expand to official names and lesson notes stay separ
   assert.ok(html.includes('"ров":"Разговоры о важном"'));
   assert.ok(html.includes('"обзр":"Основы безопасности и защиты Родины"'));
   assert.ok(html.includes('"стат":"Вероятность и статистика"'));
+  assert.ok(html.includes('"труд":"Технология"'));
+  assert.ok(html.includes('"техн":"Технология"'));
   assert.ok(html.includes('const lessonNotes=lesson=>'));
   assert.ok(html.includes('class="subject-note"'));
   assert.ok(html.includes('const normalizeSubjectKey=value=>'));
