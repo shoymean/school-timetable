@@ -334,9 +334,9 @@ def parse_schedule(pdf_bytes):
 
                 # Gender labels are annotations for the lesson in the same cell,
                 # not independent subjects with their own lesson number.
-                gender = re.fullmatch(r"(мальч(?:ики)?|дев(?:очки)?)[.]?", subject, re.I)
+                gender = re.fullmatch(r"(м|мальч(?:ики)?|д|дев(?:очки)?)[.]?", subject, re.I)
                 if gender:
-                    label = "мальч." if gender.group(1).lower().startswith("мальч") else "дев."
+                    label = "Для мальчиков" if gender.group(1).lower().startswith(("м", "мальч")) else "Для девочек"
                     gender_annotations.append((row["y"], label))
                     continue
 
@@ -344,7 +344,7 @@ def parse_schedule(pdf_bytes):
                 if not nearest or abs(nearest[1] - row["y"]) > NUMBER_TOLERANCE:
                     raise RuntimeError(f"Для урока «{subject}» не найден номер в таблице.")
                 number = int(nearest[4])
-                entry = by_number.setdefault(number, {"subjects": [], "rooms": []})
+                entry = by_number.setdefault(number, {"subjects": [], "rooms": [], "notes": []})
                 entry["subjects"].append(subject)
                 entry["rooms"].extend(rooms)
                 lesson_positions.append((row["y"], entry))
@@ -356,10 +356,8 @@ def parse_schedule(pdf_bytes):
                 if not nearest_lesson or abs(nearest_lesson[0] - annotation_y) > 16.0:
                     raise RuntimeError(f"Для пометки «{label}» не найден предмет урока.")
                 entry = nearest_lesson[1]
-                entry["subjects"] = [
-                    f"{subject} ({label})" if not subject.endswith(f"({label})") else subject
-                    for subject in entry["subjects"]
-                ]
+                if label not in entry["notes"]:
+                    entry["notes"].append(label)
 
             if not by_number:
                 raise RuntimeError(f"В ежедневном PDF не найдены уроки {CLASS_NAME}.")
@@ -372,6 +370,7 @@ def parse_schedule(pdf_bytes):
                 lessons.append({
                     "number": number, "start": start_time, "end": end_time,
                     "subject": " / ".join(subjects), "room": "/".join(rooms) or None,
+                    "notes": list(dict.fromkeys(entry["notes"])),
                 })
             lessons.sort(key=lambda lesson: lesson["number"])
             weekday_index = weekday_number(weekday)
