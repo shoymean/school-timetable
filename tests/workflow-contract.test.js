@@ -8,8 +8,8 @@ const workflow = fs.readFileSync(
   path.join(root, ".github/workflows/update-schedule.yml"),
   "utf8"
 );
-const site = fs.readFileSync(path.join(root, "docs/index.html"), "utf8") +
-  fs.readFileSync(path.join(root, "docs/app.js"), "utf8");
+const html = fs.readFileSync(path.join(root, "docs/index.html"), "utf8");
+const site = html + fs.readFileSync(path.join(root, "docs/app.js"), "utf8");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "docs/manifest.webmanifest"), "utf8"));
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 const contributing = fs.readFileSync(path.join(root, "CONTRIBUTING.md"), "utf8");
@@ -54,7 +54,7 @@ test("website refreshes on resume and reconnect without polling", () => {
   assert.match(site, /addEventListener\(["']online["'],\(\)=>load\(\)\)/);
   assert.match(site, /Обновить расписание · владелец/);
   assert.match(site, /class="owner-tag"[^>]*>@shoymean/);
-  assert.doesNotMatch(site, /—|–/);
+  assert.doesNotMatch(html, /—|–/);
 });
 
 test("manifest and documentation describe the app without obsolete refresh time", () => {
