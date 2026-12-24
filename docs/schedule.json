@@ -1,7 +1,7 @@
 {
   "class": "9Г",
-  "updatedAt": "2026-12-23T19:09:48.487295+05:00",
-  "lastAttemptAt": "2026-12-23T19:09:48.487295+05:00",
+  "updatedAt": "2026-12-24T19:08:59.329448+05:00",
+  "lastAttemptAt": "2026-12-24T19:08:59.329448+05:00",
   "source": "https://xn--1274-63d3dhx2g.xn--p1ai/5-11-classes/the-timetable/",
   "days": [
     {
@@ -843,6 +843,62 @@
           "end": "13:40",
           "subject": "Лит",
           "room": "405",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "Пятница",
+      "isSchoolDay": true,
+      "warnings": [],
+      "lessons": [
+        {
+          "number": 1,
+          "start": "08:00",
+          "end": "08:40",
+          "subject": "Физ",
+          "room": "307",
+          "notes": []
+        },
+        {
+          "number": 2,
+          "start": "08:50",
+          "end": "09:30",
+          "subject": "Инф",
+          "room": "302",
+          "notes": []
+        },
+        {
+          "number": 3,
+          "start": "09:45",
+          "end": "10:25",
+          "subject": "Биол",
+          "room": "211",
+          "notes": []
+        },
+        {
+          "number": 4,
+          "start": "10:35",
+          "end": "11:15",
+          "subject": "Хим",
+          "room": "214",
+          "notes": []
+        },
+        {
+          "number": 5,
+          "start": "11:30",
+          "end": "12:10",
+          "subject": "Стат",
+          "room": "308",
+          "notes": []
+        },
+        {
+          "number": 6,
+          "start": "12:20",
+          "end": "13:00",
+          "subject": "Рус",
+          "room": "408",
           "notes": []
         }
       ]
